@@ -155,8 +155,8 @@ export default function CreateDevicePage() {
                 </>
               ) : (
                 <>
-                  <div className="mb-4 bg-white p-4 rounded-xl shadow-sm border border-gray-100">
-                    <QRCodeSVG value={qrCode} size={256} includeMargin={true} bgColor="#ffffff" fgColor="#000000" />
+                  <div className="mb-4 bg-white p-3 sm:p-4 rounded-xl shadow-sm border border-gray-100 max-w-full overflow-hidden flex justify-center">
+                    <QRCodeSVG value={qrCode} size={220} includeMargin={true} bgColor="#ffffff" fgColor="#000000" />
                   </div>
                   <Title level={4}>Scan to Connect</Title>
                   <Paragraph className="text-gray-500 max-w-sm">

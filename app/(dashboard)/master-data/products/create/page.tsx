@@ -42,7 +42,7 @@ export default function CreateProductPage() {
         </div>
       </div>
 
-      <Card className="rounded-xl shadow-sm border-gray-100 max-w-3xl" styles={{ body: { padding: '32px' } }}>
+      <Card className="rounded-xl shadow-sm border-gray-100 max-w-3xl" styles={{ body: { padding: '20px' } }}>
         <Form
           form={form}
           layout="vertical"

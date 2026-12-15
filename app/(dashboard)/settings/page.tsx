@@ -242,7 +242,7 @@ export default function SettingsPage() {
               <Text className="text-gray-500 text-xs uppercase font-bold tracking-wider mb-1 block">
                 Plan & Usage
               </Text>
-              <div className="flex justify-between items-end border-b border-gray-100 dark:border-slate-700 pb-3">
+              <div className="flex flex-wrap justify-between items-end gap-2 border-b border-gray-100 dark:border-slate-700 pb-3">
                 <span className="font-medium text-lg text-gray-800 dark:text-gray-200">
                   Professional Plan
                 </span>
@@ -254,7 +254,7 @@ export default function SettingsPage() {
               <Text className="text-gray-500 text-xs uppercase font-bold tracking-wider mb-1 block">
                 Message Quota
               </Text>
-              <div className="flex justify-between items-end border-b border-gray-100 dark:border-slate-700 pb-3">
+              <div className="flex flex-wrap justify-between items-end gap-2 border-b border-gray-100 dark:border-slate-700 pb-3">
                 <span className="font-medium text-gray-800 dark:text-gray-200">
                   8,500 / 10,000{" "}
                   <span className="text-sm font-normal text-gray-400">
@@ -271,7 +271,7 @@ export default function SettingsPage() {
               <Text className="text-gray-500 text-xs uppercase font-bold tracking-wider mb-1 block">
                 API Webhook
               </Text>
-              <div className="bg-gray-50 dark:bg-slate-800 p-3 rounded-lg border border-gray-200 dark:border-slate-700 flex justify-between items-center mt-2">
+              <div className="bg-gray-50 dark:bg-slate-800 p-3 rounded-lg border border-gray-200 dark:border-slate-700 flex justify-between items-center gap-2 mt-2">
                 <code className="text-xs text-gray-600 dark:text-slate-400 font-mono truncate">
                   https://api.zelvira.com/wa/webhook
                 </code>

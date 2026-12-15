@@ -17,7 +17,7 @@ export default function EditCampaignPage() {
 
   const [loading, setLoading] = useState(false);
   const [scheduleType, setScheduleType] = useState('now');
-  const [randomizeDelay, setRandomizeDelay] = useState(false);
+  const [randomizeDelay, setRandomizeDelay] = useState(true);
   const [previewModalVisible, setPreviewModalVisible] = useState(false);
   const [previewText, setPreviewText] = useState('');
   const [selectedProductId, setSelectedProductId] = useState<number | null>(null);
@@ -51,6 +51,10 @@ export default function EditCampaignPage() {
         target: campaign.targetType,
         message: campaign.messageTemplate,
         mediaUrl: campaign.mediaUrl || '',
+        minDelay: campaign.minDelaySeconds ?? 15,
+        maxDelay: campaign.maxDelaySeconds ?? 35,
+        batchSize: campaign.batchSize ?? 25,
+        batchRestSeconds: campaign.batchRestSeconds ?? 120,
         scheduleType: campaign.status === 'scheduled' ? 'later' : 'now',
       });
       setScheduleType(campaign.status === 'scheduled' ? 'later' : 'now');
@@ -116,6 +120,10 @@ export default function EditCampaignPage() {
         targetType: values.target,
         messageTemplate: values.message,
         mediaUrl: values.mediaUrl || null,
+        minDelaySeconds: randomizeDelay ? (values.minDelay ?? 15) : 15,
+        maxDelaySeconds: randomizeDelay ? (values.maxDelay ?? 35) : 15,
+        batchSize: randomizeDelay ? (values.batchSize ?? 25) : 25,
+        batchRestSeconds: randomizeDelay ? (values.batchRestSeconds ?? 120) : 60,
         status: values.scheduleType === 'now' ? 'running' : 'scheduled',
       };
       await apiClient.put(`/v1/campaigns/${id}`, payload);
@@ -315,13 +323,26 @@ export default function EditCampaignPage() {
                   <Switch checked={randomizeDelay} onChange={setRandomizeDelay} />
                 </div>
                 {randomizeDelay && (
-                  <div className="flex gap-4 p-4 bg-orange-50/50 rounded-xl border border-orange-100">
-                    <Form.Item name="minDelay" label="Min Delay (s)" className="!mb-0 w-1/2" initialValue={5}>
-                      <InputNumber min={1} max={60} className="w-full rounded-lg" />
-                    </Form.Item>
-                    <Form.Item name="maxDelay" label="Max Delay (s)" className="!mb-0 w-1/2" initialValue={15}>
-                      <InputNumber min={2} max={120} className="w-full rounded-lg" />
-                    </Form.Item>
+                  <div className="space-y-3 p-4 bg-emerald-50/60 dark:bg-emerald-950/20 rounded-xl border border-emerald-200 dark:border-emerald-800/60">
+                    <div className="flex gap-3">
+                      <Form.Item name="minDelay" label="Min Delay (detik)" className="!mb-0 w-1/2" initialValue={15}>
+                        <InputNumber min={5} max={120} className="w-full rounded-lg" />
+                      </Form.Item>
+                      <Form.Item name="maxDelay" label="Max Delay (detik)" className="!mb-0 w-1/2" initialValue={35}>
+                        <InputNumber min={10} max={300} className="w-full rounded-lg" />
+                      </Form.Item>
+                    </div>
+                    <div className="flex gap-3">
+                      <Form.Item name="batchSize" label="Istirahat tiap (pesan)" className="!mb-0 w-1/2" initialValue={25}>
+                        <InputNumber min={5} max={200} className="w-full rounded-lg" />
+                      </Form.Item>
+                      <Form.Item name="batchRestSeconds" label="Lama Istirahat (detik)" className="!mb-0 w-1/2" initialValue={120}>
+                        <InputNumber min={15} max={1800} className="w-full rounded-lg" />
+                      </Form.Item>
+                    </div>
+                    <div className="text-[11px] text-emerald-700/90 dark:text-emerald-300/90 leading-relaxed">
+                      🛡️ Otomatis simulasi mengetik, jeda acak antar pesan, jeda istirahat per batch, dan auto-pause jika terdeteksi 3x gagal berturut-turut.
+                    </div>
                   </div>
                 )}
               </div>

@@ -252,15 +252,15 @@ export default function LogsPage() {
           },
         ].map(stat => (
           <Col xs={12} md={6} key={stat.label}>
-            <div className={`shadow-md rounded-2xl text-white p-6 overflow-hidden relative min-h-[120px] flex items-center transition-all duration-300 hover:scale-[1.02] hover:shadow-lg ${stat.bg}`}>
-              <div className="absolute right-4 top-1/2 -translate-y-1/2 text-white/15 text-7xl pointer-events-none">
+            <div className={`shadow-md rounded-2xl text-white p-4 sm:p-6 overflow-hidden relative min-h-[108px] sm:min-h-[120px] flex items-center transition-all duration-300 hover:scale-[1.02] hover:shadow-lg ${stat.bg}`}>
+              <div className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-white/15 text-5xl sm:text-7xl pointer-events-none">
                 {stat.icon}
               </div>
               <div className="w-full relative z-10">
-                <span className="font-semibold text-white/80 uppercase tracking-wide text-xs">
+                <span className="font-semibold text-white/80 uppercase tracking-wide text-[11px] sm:text-xs">
                   {stat.label}
                 </span>
-                <div className="text-3xl font-extrabold mt-1 text-white">{stat.value}</div>
+                <div className="text-2xl sm:text-3xl font-extrabold mt-1 text-white">{stat.value}</div>
               </div>
             </div>
           </Col>
@@ -274,14 +274,14 @@ export default function LogsPage() {
             placeholder="Cari nomor, isi pesan..."
             prefix={<SearchOutlined className="text-gray-400" />}
             onChange={e => setSearchText(e.target.value)}
-            className="max-w-xs rounded-xl"
+            className="w-full sm:max-w-xs rounded-xl"
             size="large"
             allowClear
           />
           <Select
             defaultValue="all"
             size="large"
-            className="w-44"
+            className="w-full sm:w-44"
             onChange={setStatusFilter}
             options={[
               { value: 'all', label: 'Semua Status' },
@@ -294,7 +294,7 @@ export default function LogsPage() {
           <Select
             defaultValue="all"
             size="large"
-            className="w-40"
+            className="w-full sm:w-40"
             onChange={setDirectionFilter}
             options={[
               { value: 'all', label: 'Semua Arah' },
