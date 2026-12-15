@@ -224,6 +224,7 @@ export default function CampaignsPage() {
           rowKey="id"
           loading={isLoading}
           pagination={{ pageSize: 10, className: 'mt-4' }}
+          scroll={{ x: 800 }}
           className="border-none"
         />
       </Card>

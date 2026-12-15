@@ -184,12 +184,12 @@ export default function DashboardPage() {
         className="shadow-sm border-slate-100 dark:border-slate-800 rounded-2xl overflow-hidden bg-white dark:bg-slate-900 transition-colors duration-300"
         styles={{ body: { padding: '24px' } }}
       >
-        <div className="flex justify-between items-center mb-6">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-6">
           <div>
             <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100">Recent Broadcasts</h3>
             <p className="text-slate-400 dark:text-slate-500 text-xs font-medium">Monitoring your latest message performance</p>
           </div>
-          <Button type="link" onClick={() => router.push('/campaigns')} className="font-semibold !text-emerald-600 dark:!text-emerald-400 flex items-center gap-1">
+          <Button type="link" onClick={() => router.push('/campaigns')} className="!px-0 sm:!px-2 font-semibold !text-emerald-600 dark:!text-emerald-400 flex items-center gap-1">
             View All Campaigns <ArrowRightOutlined className="text-xs" />
           </Button>
         </div>
@@ -200,6 +200,7 @@ export default function DashboardPage() {
           rowKey="id"
           pagination={false}
           loading={isLoading}
+          scroll={{ x: 650 }}
           className="border-none [&_.ant-table-thead_th]:!text-white"
         />
       </Card>

@@ -173,6 +173,7 @@ export default function SchedulePage() {
           rowKey="id"
           loading={isLoading}
           pagination={{ pageSize: 10, className: 'mt-4' }}
+          scroll={{ x: 700 }}
           className="border-none"
         />
       </Card>

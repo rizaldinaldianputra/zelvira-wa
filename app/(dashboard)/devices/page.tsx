@@ -152,13 +152,13 @@ export default function DevicesPage() {
   });
 
   return (
-    <div className="p-6">
-      <div className="flex justify-between items-center mb-6">
+    <div className="p-1 sm:p-4">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Devices</h1>
           <p className="text-gray-500">Manage your WhatsApp sessions</p>
         </div>
-        <Space>
+        <Space wrap className="w-full sm:w-auto">
           <Button icon={<ReloadOutlined />} onClick={fetchDevices}>Refresh</Button>
           <Button type="primary" icon={<PlusOutlined />} onClick={() => router.push('/devices/create')}>
             Add Device
@@ -172,6 +172,7 @@ export default function DevicesPage() {
           columns={columns}
           rowKey="id"
           loading={loading}
+          scroll={{ x: 700 }}
           className="bg-white dark:bg-slate-800 rounded-lg shadow"
           pagination={{ pageSize: 10 }}
         />

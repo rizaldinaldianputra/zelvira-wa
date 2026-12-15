@@ -84,7 +84,7 @@ export default function SettingsPage() {
         {/* Devices Card */}
         <Card
           className="shadow-sm rounded-xl border-gray-100"
-          styles={{ body: { padding: "32px" } }}
+          styles={{ body: { padding: "20px" } }}
         >
           <div className="flex justify-between items-center mb-6">
             <div className="flex items-center gap-4">
@@ -103,7 +103,7 @@ export default function SettingsPage() {
                 {devices.map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-start justify-between bg-gray-50 dark:bg-slate-800/50 rounded-xl p-4 border border-gray-100 dark:border-slate-700"
+                    className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-gray-50 dark:bg-slate-800/50 rounded-xl p-4 border border-gray-100 dark:border-slate-700"
                   >
                     <div className="flex gap-4">
                       <MobileOutlined className="text-3xl text-gray-400 mt-2" />
@@ -164,7 +164,7 @@ export default function SettingsPage() {
         {/* Account Info Card */}
         <Card
           className="shadow-sm rounded-xl border-gray-100"
-          styles={{ body: { padding: "32px" } }}
+          styles={{ body: { padding: "20px" } }}
         >
           <Title level={4} className="!mb-6">
             Account Information

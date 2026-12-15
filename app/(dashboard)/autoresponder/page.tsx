@@ -150,6 +150,7 @@ export default function AutoResponderPage() {
           rowKey="id"
           loading={isLoading}
           pagination={{ pageSize: 10 }}
+          scroll={{ x: 750 }}
           className="custom-table"
         />
       </Card>

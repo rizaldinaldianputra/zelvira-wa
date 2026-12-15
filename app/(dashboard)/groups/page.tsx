@@ -136,7 +136,7 @@ export default function GroupsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <Title level={2} className="!mb-0 !text-3xl font-extrabold text-gray-800 dark:text-white tracking-tight">Contact Groups</Title>
+          <Title level={2} className="!mb-0 !text-2xl sm:!text-3xl font-extrabold text-gray-800 dark:text-white tracking-tight">Contact Groups</Title>
           <Text className="text-gray-500 dark:text-slate-400 font-medium uppercase tracking-wider text-xs">Organize your audience for targeted campaigns</Text>
         </div>
         <Space wrap className="w-full sm:w-auto">
@@ -191,6 +191,7 @@ export default function GroupsPage() {
           rowKey="id"
           loading={isLoading}
           pagination={{ pageSize: 10, className: 'mt-4' }}
+          scroll={{ x: 650 }}
           className="border-none"
         />
       </Card>

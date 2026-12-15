@@ -369,7 +369,7 @@ export function Sidebar() {
       collapsed={collapsed}
       theme="light"
       style={{ background: "transparent" }}
-      className="shadow-xl border-r border-slate-100 dark:border-slate-800 relative z-20 bg-white dark:bg-slate-900 transition-colors duration-300"
+      className="hidden md:block shadow-xl border-r border-slate-100 dark:border-slate-800 relative z-20 bg-white dark:bg-slate-900 transition-colors duration-300"
       width={250}
     >
       <SidebarContent collapsed={collapsed} />

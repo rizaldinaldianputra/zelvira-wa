@@ -46,16 +46,16 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         placement="left"
         onClose={() => setMobileMenuOpen(false)}
         open={mobileMenuOpen}
-        size="default"
+        width={260}
         styles={{ body: { padding: 0 } }}
         closable={false}
       >
         <SidebarContent onClose={() => setMobileMenuOpen(false)} />
       </Drawer>
 
-      <Layout className="flex flex-col h-screen overflow-hidden bg-slate-50 dark:bg-slate-950">
+      <Layout className="flex flex-col min-h-screen h-[100dvh] overflow-hidden bg-slate-50 dark:bg-slate-950">
         <Header />
-        <Content className="flex-1 overflow-auto bg-slate-50 dark:bg-slate-950 p-4 md:p-6 transition-colors duration-300">
+        <Content className="flex-1 overflow-y-auto overflow-x-hidden bg-slate-50 dark:bg-slate-950 p-3 sm:p-4 md:p-6 transition-colors duration-300">
           <div className="max-w-7xl mx-auto w-full">
             {children}
           </div>

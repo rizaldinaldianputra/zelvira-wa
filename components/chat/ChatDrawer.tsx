@@ -204,8 +204,9 @@ export function ChatDrawer({ visible, onClose, contact }: ChatDrawerProps) {
       closable={false}
       onClose={onClose}
       open={visible}
-      size="default"
+      width="100%"
       styles={{
+        wrapper: { maxWidth: 480 },
         body: { padding: 0, display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--color-background)' }
       }}
     >

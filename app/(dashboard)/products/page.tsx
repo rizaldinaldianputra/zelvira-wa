@@ -356,7 +356,7 @@ export default function ProductsPage() {
           <Select
             placeholder="Filter Kategori"
             allowClear
-            className="w-48 h-10"
+            className="w-full sm:w-48 h-10"
             value={categoryFilter}
             onChange={setCategoryFilter}
           >
