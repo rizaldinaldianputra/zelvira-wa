@@ -1,0 +1,66 @@
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import { Layout, Drawer } from 'antd';
+import { Sidebar, SidebarContent } from '../../components/layout/Sidebar';
+import { Header } from '../../components/layout/Header';
+import { useAuthStore } from '../../store/auth.store';
+import { useUiStore } from '../../store/ui.store';
+import { useRouter } from 'next/navigation';
+import { useGlobalSocket } from '../../hooks/useGlobalSocket';
+
+const { Content } = Layout;
+
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  const { token } = useAuthStore();
+  const { mobileMenuOpen, setMobileMenuOpen } = useUiStore();
+  const router = useRouter();
+  const [isClient, setIsClient] = useState(false);
+
+  // Initialize global Socket.IO connection once for the whole dashboard
+  useGlobalSocket();
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  useEffect(() => {
+    if (isClient && !token) {
+      router.push('/');
+    }
+  }, [isClient, token, router]);
+
+  if (!isClient) return null; // Prevent hydration mismatch
+
+  if (!token) {
+    return null; // Will redirect in useEffect
+  }
+
+  return (
+    <Layout className="min-h-screen bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
+      {/* Desktop Sidebar */}
+      <Sidebar />
+
+      {/* Mobile Drawer Sidebar */}
+      <Drawer
+        placement="left"
+        onClose={() => setMobileMenuOpen(false)}
+        open={mobileMenuOpen}
+        size="default"
+        styles={{ body: { padding: 0 } }}
+        closable={false}
+      >
+        <SidebarContent onClose={() => setMobileMenuOpen(false)} />
+      </Drawer>
+
+      <Layout className="flex flex-col h-screen overflow-hidden bg-slate-50 dark:bg-slate-950">
+        <Header />
+        <Content className="flex-1 overflow-auto bg-slate-50 dark:bg-slate-950 p-4 md:p-6 transition-colors duration-300">
+          <div className="max-w-7xl mx-auto w-full">
+            {children}
+          </div>
+        </Content>
+      </Layout>
+    </Layout>
+  );
+}
