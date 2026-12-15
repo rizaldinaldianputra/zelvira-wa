@@ -10,12 +10,18 @@ import {
   List,
   Popconfirm,
   message,
+  Modal,
+  Input,
+  Alert,
 } from "antd";
 import {
   WhatsAppOutlined,
   DisconnectOutlined,
   CheckCircleFilled,
   MobileOutlined,
+  SendOutlined,
+  ReloadOutlined,
+  ThunderboltOutlined,
 } from "@ant-design/icons";
 import { apiClient as axiosInstance } from "@/lib/axios";
 
@@ -34,6 +40,12 @@ interface Device {
 export default function SettingsPage() {
   const [devices, setDevices] = useState<Device[]>([]);
   const [loadingInitial, setLoadingInitial] = useState(true);
+  const [testModalOpen, setTestModalOpen] = useState(false);
+  const [testingDevice, setTestingDevice] = useState<Device | null>(null);
+  const [testTargetNumber, setTestTargetNumber] = useState("");
+  const [testMessage, setTestMessage] = useState("");
+  const [testingLoading, setTestingLoading] = useState(false);
+  const [testResult, setTestResult] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
   useEffect(() => {
     fetchActiveDevices();
@@ -43,9 +55,8 @@ export default function SettingsPage() {
     try {
       setLoadingInitial(true);
       const res = await axiosInstance.get("/v1/devices");
-      // Only show devices that are READY or in use
-      const activeDevices = res.data.filter(
-        (d: Device) => d.status === "READY",
+      const activeDevices = (res.data || []).filter((d: Device) =>
+        ["READY", "CONNECTED"].includes((d.status || "").toUpperCase()),
       );
       setDevices(activeDevices);
     } catch (error) {
@@ -53,6 +64,43 @@ export default function SettingsPage() {
       message.error("Failed to load active devices");
     } finally {
       setLoadingInitial(false);
+    }
+  };
+
+  const handleOpenTestModal = (device: Device) => {
+    setTestingDevice(device);
+    setTestTargetNumber(device.phoneNumber || "");
+    setTestMessage(
+      `✅ Test Koneksi Zelvira WA Gateway berhasil! Perangkat "${device.name}" aktif dan berfungsi.`,
+    );
+    setTestResult(null);
+    setTestModalOpen(true);
+  };
+
+  const handleRunTest = async () => {
+    if (!testingDevice) return;
+    if (!testTargetNumber.trim()) {
+      message.warning("Masukkan nomor WhatsApp tujuan untuk test kirim.");
+      return;
+    }
+    setTestingLoading(true);
+    setTestResult(null);
+    try {
+      const res = await axiosInstance.post(`/v1/devices/${testingDevice.id}/test`, {
+        targetNumber: testTargetNumber.trim(),
+        message: testMessage.trim(),
+      });
+      const msg = res.data?.message || "WA Gateway terhubung dan pesan test berhasil dikirim!";
+      setTestResult({ type: "success", text: msg });
+      message.success("Test WA Gateway berhasil!");
+    } catch (err: any) {
+      const errMsg =
+        err?.response?.data?.message ||
+        "Gagal menghubungi WA Gateway. Pastikan sesi WhatsApp sudah READY.";
+      setTestResult({ type: "error", text: errMsg });
+      message.error(errMsg);
+    } finally {
+      setTestingLoading(false);
     }
   };
 
@@ -86,7 +134,7 @@ export default function SettingsPage() {
           className="shadow-sm rounded-xl border-gray-100"
           styles={{ body: { padding: "20px" } }}
         >
-          <div className="flex justify-between items-center mb-6">
+          <div className="flex flex-wrap justify-between items-center gap-3 mb-6">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-green-100 text-green-600 rounded-2xl flex items-center justify-center text-2xl">
                 <WhatsAppOutlined />
@@ -95,6 +143,13 @@ export default function SettingsPage() {
                 Active Connected Devices
               </Title>
             </div>
+            <Button
+              icon={<ReloadOutlined spin={loadingInitial} />}
+              onClick={fetchActiveDevices}
+              className="rounded-lg"
+            >
+              Refresh
+            </Button>
           </div>
 
           {!loadingInitial ? (
@@ -128,20 +183,32 @@ export default function SettingsPage() {
                         </div>
                       </div>
                     </div>
-                    <Popconfirm
-                      title="Disconnect Device"
-                      description="Are you sure you want to disconnect this device?"
-                      onConfirm={() => handleDisconnect(item.id)}
-                      okText="Yes"
-                      cancelText="No"
-                      okButtonProps={{ danger: true }}
-                    >
+                    <Space size="small" className="self-end sm:self-center">
                       <Button
-                        type="text"
-                        danger
-                        icon={<DisconnectOutlined />}
-                      />
-                    </Popconfirm>
+                        type="primary"
+                        size="small"
+                        icon={<ThunderboltOutlined />}
+                        onClick={() => handleOpenTestModal(item)}
+                        className="bg-emerald-600 hover:!bg-emerald-700 !rounded-lg font-medium"
+                      >
+                        Test Koneksi
+                      </Button>
+                      <Popconfirm
+                        title="Disconnect Device"
+                        description="Are you sure you want to disconnect this device?"
+                        onConfirm={() => handleDisconnect(item.id)}
+                        okText="Yes"
+                        cancelText="No"
+                        okButtonProps={{ danger: true }}
+                      >
+                        <Button
+                          type="text"
+                          danger
+                          icon={<DisconnectOutlined />}
+                          title="Disconnect Device"
+                        />
+                      </Popconfirm>
+                    </Space>
                   </div>
                 ))}
               </div>
@@ -216,6 +283,68 @@ export default function SettingsPage() {
           </div>
         </Card>
       </div>
+
+      <Modal
+        title={
+          <div className="flex items-center gap-2 font-bold">
+            <WhatsAppOutlined className="text-emerald-600 text-lg" />
+            <span>Test Koneksi WA Gateway: {testingDevice?.name}</span>
+          </div>
+        }
+        open={testModalOpen}
+        onCancel={() => setTestModalOpen(false)}
+        footer={[
+          <Button key="close" onClick={() => setTestModalOpen(false)}>
+            Tutup
+          </Button>,
+          <Button
+            key="send"
+            type="primary"
+            icon={<SendOutlined />}
+            loading={testingLoading}
+            onClick={handleRunTest}
+            className="bg-emerald-600 hover:!bg-emerald-700"
+          >
+            Kirim Pesan Test
+          </Button>,
+        ]}
+      >
+        <div className="space-y-4 pt-2">
+          <div className="text-xs text-gray-500">
+            Session ID: <code className="font-mono bg-gray-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">{testingDevice?.sessionId}</code>
+          </div>
+
+          <div>
+            <Text className="text-xs font-semibold block mb-1">Nomor WhatsApp Tujuan Test</Text>
+            <Input
+              placeholder="Contoh: 6281234567890"
+              value={testTargetNumber}
+              onChange={(e) => setTestTargetNumber(e.target.value)}
+            />
+            <Text className="text-[11px] text-gray-400">
+              Default ke nomor WhatsApp perangkat Anda sendiri, atau ubah ke nomor lain.
+            </Text>
+          </div>
+
+          <div>
+            <Text className="text-xs font-semibold block mb-1">Pesan Test</Text>
+            <Input.TextArea
+              rows={3}
+              value={testMessage}
+              onChange={(e) => setTestMessage(e.target.value)}
+            />
+          </div>
+
+          {testResult && (
+            <Alert
+              type={testResult.type}
+              showIcon
+              message={testResult.type === "success" ? "Berhasil Terhubung & Terkirim" : "Koneksi / Pengiriman Gagal"}
+              description={testResult.text}
+            />
+          )}
+        </div>
+      </Modal>
     </div>
   );
 }
