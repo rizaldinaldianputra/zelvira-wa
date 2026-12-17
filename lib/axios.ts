@@ -1,8 +1,24 @@
 import axios from 'axios';
 import { useAuthStore } from '../store/auth.store';
 
+export function getApiUrl(): string {
+  if (process.env.NEXT_PUBLIC_API_URL) return process.env.NEXT_PUBLIC_API_URL;
+  if (typeof window !== 'undefined' && !['localhost', '127.0.0.1'].includes(window.location.hostname)) {
+    return 'https://api-wa.zelvira.co.id/api';
+  }
+  return 'http://localhost:8080/api';
+}
+
+export function getWajsUrl(): string {
+  if (process.env.NEXT_PUBLIC_WAJS_URL) return process.env.NEXT_PUBLIC_WAJS_URL;
+  if (typeof window !== 'undefined' && !['localhost', '127.0.0.1'].includes(window.location.hostname)) {
+    return 'https://api-wa.zelvira.co.id';
+  }
+  return 'http://localhost:3001';
+}
+
 // Base URL for the Spring Boot backend
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080/api';
+const API_URL = getApiUrl();
 
 export const apiClient = axios.create({
   baseURL: API_URL,
@@ -11,9 +27,10 @@ export const apiClient = axios.create({
   },
 });
 
-// Interceptor to attach JWT token
+// Interceptor to attach JWT token and ensure runtime baseURL
 apiClient.interceptors.request.use(
   (config) => {
+    config.baseURL = getApiUrl();
     const token = useAuthStore.getState().token;
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
@@ -40,8 +57,16 @@ apiClient.interceptors.response.use(
 
 // WAJS Base URL (if it's a separate service endpoint)
 export const wajsClient = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_WAJS_URL || 'http://localhost:3001',
+  baseURL: getWajsUrl(),
   headers: {
     'Content-Type': 'application/json',
   },
 });
+
+wajsClient.interceptors.request.use(
+  (config) => {
+    config.baseURL = getWajsUrl();
+    return config;
+  },
+  (error) => Promise.reject(error)
+);

@@ -1,7 +1,7 @@
 import { LoginRequest, JwtResponse } from '../types/auth.types';
+import { getApiUrl } from '../lib/axios';
 
-const BASE_API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080/api';
-const API_URL = `${BASE_API}/auth`;
+const getAuthUrl = () => `${getApiUrl()}/auth`;
 
 export const authService = {
   login: async (data: LoginRequest): Promise<JwtResponse> => {
@@ -12,7 +12,7 @@ export const authService = {
       password: data.password,
     };
 
-    const response = await fetch(`${API_URL}/login`, {
+    const response = await fetch(`${getAuthUrl()}/login`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -29,7 +29,7 @@ export const authService = {
   },
 
   requestWaOtp: async (phone: string) => {
-    const response = await fetch(`${API_URL}/login/wa/request`, {
+    const response = await fetch(`${getAuthUrl()}/login/wa/request`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ phoneNumber: phone }),
@@ -41,7 +41,7 @@ export const authService = {
   },
 
   verifyWaOtp: async (phone: string, otp: string): Promise<JwtResponse> => {
-    const response = await fetch(`${API_URL}/login/wa/verify`, {
+    const response = await fetch(`${getAuthUrl()}/login/wa/verify`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ phoneNumber: phone, otp }),
@@ -59,7 +59,7 @@ export const authService = {
   },
 
   verifyEmailOtp: async (email: string, otp: string) => {
-    const response = await fetch(`${API_URL}/verify-email`, {
+    const response = await fetch(`${getAuthUrl()}/verify-email`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, otp }),
@@ -75,10 +75,10 @@ export const authService = {
     return new Promise((resolve) => setTimeout(resolve, 1000));
   },
 
-  getGoogleStartUrl: () => `${API_URL}/google/start`,
+  getGoogleStartUrl: () => `${getAuthUrl()}/google/start`,
 
   getMeWithToken: async (token: string): Promise<JwtResponse> => {
-    const response = await fetch(`${API_URL}/me`, {
+    const response = await fetch(`${getAuthUrl()}/me`, {
       method: 'GET',
       headers: {
         'Authorization': `Bearer ${token}`,

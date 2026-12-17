@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { io, Socket } from 'socket.io-client';
 import { useChatStore } from '../store/chat.store';
+import { getWajsUrl } from '../lib/axios';
 import { App } from 'antd';
 
 /** Robustly checks if two phone numbers refer to the same WhatsApp contact */
@@ -34,7 +35,7 @@ export function useGlobalSocket() {
   const { notification } = App.useApp();
 
   useEffect(() => {
-    const url = process.env.NEXT_PUBLIC_WAJS_URL || 'http://localhost:3001';
+    const url = getWajsUrl();
 
     socketRef.current = io(url, {
       transports: ['websocket', 'polling'],

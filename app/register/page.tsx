@@ -16,6 +16,7 @@ import {
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useTheme } from "next-themes";
+import { getApiUrl } from "@/lib/axios";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 
@@ -42,8 +43,7 @@ export default function RegisterPage() {
         phoneNumber: values.phoneNumber,
         tier: "Free",
       };
-      const API_URL =
-        process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api";
+      const API_URL = getApiUrl();
       const res = await fetch(`${API_URL}/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -77,8 +77,7 @@ export default function RegisterPage() {
   const onVerifyOtp = async (values: any) => {
     setLoading(true);
     try {
-      const API_URL =
-        process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api";
+      const API_URL = getApiUrl();
       const res = await fetch(`${API_URL}/auth/verify-email`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
