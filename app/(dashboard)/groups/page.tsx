@@ -24,7 +24,6 @@ import {
   EditOutlined,
   DeleteOutlined,
   TeamOutlined,
-  FilterOutlined,
   DownloadOutlined,
   UploadOutlined,
   UserAddOutlined,
@@ -225,24 +224,6 @@ export default function GroupsPage() {
           </Text>
         </div>
         <Space wrap className="w-full sm:w-auto">
-          <Dropdown
-            menu={{
-              items: [
-                { key: "all", label: "All Groups" },
-                { key: "active", label: "Active Groups" },
-                { key: "archived", label: "Archived Groups" },
-              ],
-            }}
-            placement="bottomRight"
-          >
-            <Button
-              icon={<FilterOutlined />}
-              size="large"
-              className="btn-filter-gradient !h-10 !rounded-xl font-bold shadow-sm"
-            >
-              Filter
-            </Button>
-          </Dropdown>
           <Dropdown
             menu={{
               items: [

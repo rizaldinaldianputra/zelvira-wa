@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Table, Card, Typography, Tag, Space, Button, message, Upload, Dropdown } from 'antd';
-import { ClockCircleOutlined, DeleteOutlined, PauseCircleOutlined, EyeOutlined, FilterOutlined, DownloadOutlined, UploadOutlined, SyncOutlined } from '@ant-design/icons';
+import { ClockCircleOutlined, DeleteOutlined, PauseCircleOutlined, EyeOutlined, DownloadOutlined, UploadOutlined, SyncOutlined } from '@ant-design/icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '@/lib/axios';
 
@@ -132,15 +132,6 @@ export default function SchedulePage() {
           <Text className="text-gray-500 dark:text-slate-400 font-medium uppercase tracking-wider text-xs">Manage your future broadcasts</Text>
         </div>
         <Space wrap className="w-full sm:w-auto">
-          <Dropdown menu={{
-            items: [
-              { key: 'all', label: 'All Schedules' },
-              { key: 'active', label: 'Active Schedules' },
-              { key: 'completed', label: 'Completed Schedules' }
-            ]
-          }} placement="bottomRight">
-            <Button icon={<FilterOutlined />} size="large" className="btn-filter-gradient !h-10 !rounded-xl font-bold shadow-sm">Filter</Button>
-          </Dropdown>
           <Dropdown menu={{
             items: [
               { key: 'export', icon: <DownloadOutlined />, label: 'Export' },

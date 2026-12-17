@@ -13,7 +13,6 @@ import {
   EyeOutlined,
   EditOutlined,
   DeleteOutlined,
-  FilterOutlined,
   DownloadOutlined,
   MessageOutlined,
   SyncOutlined,
@@ -285,13 +284,6 @@ export default function ContactsPage() {
           <Text className="text-gray-500 dark:text-slate-400 font-medium uppercase tracking-wider text-xs">Manage your WhatsApp audience</Text>
         </div>
         <Space wrap className="w-full sm:w-auto">
-          <Dropdown menu={{ items: [
-            { key: 'all', label: 'All Contacts' },
-            { key: 'active', label: 'Active Contacts' },
-            { key: 'inactive', label: 'Inactive Contacts' }
-          ]}} placement="bottomRight">
-            <Button icon={<FilterOutlined />} size="large" className="btn-filter-gradient !h-10 !rounded-xl font-bold shadow-sm">Filter</Button>
-          </Dropdown>
           <Dropdown menu={{ items: [
             { 
               key: 'export', 

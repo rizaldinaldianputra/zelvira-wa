@@ -9,7 +9,6 @@ import {
   ClockCircleOutlined,
   CheckCircleOutlined,
   CloseCircleOutlined,
-  FilterOutlined,
   DownloadOutlined,
   UploadOutlined,
   EyeOutlined,
@@ -266,14 +265,6 @@ export default function CampaignsPage() {
           <Text className="text-gray-500 dark:text-slate-400 font-medium uppercase tracking-wider text-xs">Broadcast messages to your audience</Text>
         </div>
         <Space wrap className="w-full sm:w-auto">
-          <Dropdown menu={{ items: [
-            { key: 'all', label: 'All Campaigns' },
-            { key: 'running', label: 'Running Campaigns' },
-            { key: 'completed', label: 'Completed Campaigns' },
-            { key: 'scheduled', label: 'Scheduled Campaigns' }
-          ]}} placement="bottomRight">
-            <Button icon={<FilterOutlined />} size="large" className="btn-filter-gradient !h-10 !rounded-xl font-bold shadow-sm">Filter</Button>
-          </Dropdown>
           <Dropdown menu={{
             items: [
               { key: 'export', icon: <DownloadOutlined />, label: 'Export' },
