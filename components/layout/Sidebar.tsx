@@ -17,6 +17,7 @@ import {
   RobotOutlined,
   ShopOutlined,
   RocketOutlined,
+  FileTextOutlined,
 } from "@ant-design/icons";
 import { usePathname, useRouter } from "next/navigation";
 import { useUiStore } from "../../store/ui.store";
@@ -117,6 +118,10 @@ export function SidebarContent({
           {
             key: "tiers",
             item: getItem("Tier Management", "/tiers", <CrownOutlined className="!text-lg" />),
+          },
+          {
+            key: "terms-editor",
+            item: getItem("Syarat & Ketentuan", "/terms-editor", <FileTextOutlined className="!text-lg" />),
           },
         ]
       : []),

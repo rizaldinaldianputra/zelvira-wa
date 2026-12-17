@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Row, Col, Card, Tag, Typography, Progress, Table, Button, Modal } from "antd";
+import { Row, Col, Card, Tag, Typography, Progress, Table, Button, Modal, Alert } from "antd";
 import {
   ContactsOutlined,
   NotificationOutlined,
@@ -166,7 +166,14 @@ export default function DashboardPage() {
   });
 
   const exceededQuotas = !isUnlimitedTier
-    ? quotaCards.filter((q) => q.max !== null && q.max !== undefined && q.max > 0 && q.used >= q.max)
+    ? quotaCards.filter(
+        (q) =>
+          q.label === "Pesan / Bulan" &&
+          q.max !== null &&
+          q.max !== undefined &&
+          q.max > 0 &&
+          q.used >= q.max
+      )
     : [];
   const showQuotaExceededModal = !isLoading && exceededQuotas.length > 0 && !quotaModalDismissed;
 
@@ -269,6 +276,27 @@ export default function DashboardPage() {
           </Tag>
         </div>
       </div>
+
+      {!isLoading && exceededQuotas.length > 0 && (
+        <Alert
+          type="error"
+          showIcon
+          className="rounded-2xl"
+          message="Kuota Pesan Bulanan Sudah Maksimal — Tidak Bisa Kirim Pesan Lagi"
+          description="Kuota pesan Anda bulan ini telah habis. Kuota akan otomatis direset setiap tanggal 1 bulan berikutnya, atau lakukan Upgrade Tier untuk langsung mengirim pesan kembali."
+          action={
+            <Button
+              type="primary"
+              danger
+              size="small"
+              icon={<RocketOutlined />}
+              onClick={() => router.push("/upgrade")}
+            >
+              Upgrade Tier
+            </Button>
+          }
+        />
+      )}
 
       {/* Gradient Tier Quota Cards */}
       <div>

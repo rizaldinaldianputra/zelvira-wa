@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Form, Input, Button, App, Tag } from "antd";
+import { Form, Input, Button, App, Tag, Checkbox, Modal } from "antd";
 import {
   MailOutlined,
   LockOutlined,
@@ -31,6 +31,15 @@ export default function RegisterPage() {
   const [view, setView] = useState<"register" | "otp">("register");
   const router = useRouter();
   const [registeredEmail, setRegisteredEmail] = useState("");
+  const [termsModalOpen, setTermsModalOpen] = useState(false);
+  const [termsHtml, setTermsHtml] = useState("");
+
+  useEffect(() => {
+    fetch(`${getApiUrl()}/auth/terms`)
+      .then((r) => r.json())
+      .then((d) => setTermsHtml(d?.contentHtml || ""))
+      .catch(() => {});
+  }, []);
 
   const onFinish = async (values: any) => {
     setLoading(true);
@@ -42,6 +51,7 @@ export default function RegisterPage() {
         organizationName: values.business?.trim(),
         phoneNumber: values.phoneNumber,
         tier: "Free",
+        termsAccepted: Boolean(values.termsAccepted),
       };
       const API_URL = getApiUrl();
       const res = await fetch(`${API_URL}/auth/register`, {
@@ -302,6 +312,35 @@ export default function RegisterPage() {
                   />
                 </Form.Item>
 
+                <Form.Item
+                  name="termsAccepted"
+                  valuePropName="checked"
+                  rules={[
+                    {
+                      validator: (_, val) =>
+                        val
+                          ? Promise.resolve()
+                          : Promise.reject(
+                              new Error("Anda harus menyetujui Syarat & Ketentuan!")
+                            ),
+                    },
+                  ]}
+                  className="mb-5"
+                >
+                  <Checkbox>
+                    <span className="text-xs sm:text-sm text-gray-600">
+                      Saya telah membaca dan menyetujui{" "}
+                      <button
+                        type="button"
+                        onClick={() => setTermsModalOpen(true)}
+                        className="text-emerald-600 hover:text-emerald-700 font-semibold underline bg-transparent border-0 p-0 cursor-pointer"
+                      >
+                        Syarat &amp; Ketentuan
+                      </button>
+                    </span>
+                  </Checkbox>
+                </Form.Item>
+
                 <Form.Item className="mb-0">
                   <Button
                     type="primary"
@@ -374,6 +413,35 @@ export default function RegisterPage() {
                     maxLength={6}
                   />
                 </Form.Item>
+                <Form.Item
+                  name="termsAccepted"
+                  valuePropName="checked"
+                  rules={[
+                    {
+                      validator: (_, val) =>
+                        val
+                          ? Promise.resolve()
+                          : Promise.reject(
+                              new Error("Anda harus menyetujui Syarat & Ketentuan!")
+                            ),
+                    },
+                  ]}
+                  className="mb-5"
+                >
+                  <Checkbox>
+                    <span className="text-xs sm:text-sm text-gray-600">
+                      Saya telah membaca dan menyetujui{" "}
+                      <button
+                        type="button"
+                        onClick={() => setTermsModalOpen(true)}
+                        className="text-emerald-600 hover:text-emerald-700 font-semibold underline bg-transparent border-0 p-0 cursor-pointer"
+                      >
+                        Syarat &amp; Ketentuan
+                      </button>
+                    </span>
+                  </Checkbox>
+                </Form.Item>
+
                 <Form.Item className="mb-0">
                   <Button
                     type="primary"
@@ -389,6 +457,27 @@ export default function RegisterPage() {
           )}
         </div>
       </div>
+
+      <Modal
+        open={termsModalOpen}
+        onCancel={() => setTermsModalOpen(false)}
+        footer={[
+          <Button key="ok" type="primary" onClick={() => setTermsModalOpen(false)} className="!bg-emerald-600">
+            Tutup
+          </Button>,
+        ]}
+        title="Syarat & Ketentuan Penggunaan"
+        width={620}
+      >
+        <div
+          className="max-h-96 overflow-y-auto rounded-xl border border-gray-200 p-4 prose prose-sm max-w-none text-gray-700"
+          dangerouslySetInnerHTML={{
+            __html:
+              termsHtml ||
+              "<p>Dengan mendaftar di Zelvira WA Gateway, Anda setuju untuk menggunakan layanan sesuai hukum yang berlaku dan tidak melakukan spam.</p>",
+          }}
+        />
+      </Modal>
     </div>
   );
 }
