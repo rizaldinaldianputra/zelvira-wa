@@ -91,11 +91,12 @@ export default function UpgradePage() {
 
   const [plans, setPlans] = useState<TierPlan[]>([]);
   const [history, setHistory] = useState<PaymentTx[]>([]);
+  const [liveTierName, setLiveTierName] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [processingTierId, setProcessingTierId] = useState<number | null>(null);
   const [checkingOrderId, setCheckingOrderId] = useState<string | null>(null);
 
-  const currentTierName = (user as any)?.tierName || (user as any)?.tier?.name || 'Free';
+  const currentTierName = liveTierName || (user as any)?.tierName || (user as any)?.tier?.name || 'Free';
 
   const refreshUserProfile = useCallback(async () => {
     try {
@@ -112,15 +113,19 @@ export default function UpgradePage() {
   const loadData = useCallback(async () => {
     setLoading(true);
     try {
-      const [plansRes, historyRes] = await Promise.all([
+      const [plansRes, historyRes, statsRes] = await Promise.all([
         apiClient.get('/v1/payments/plans'),
         apiClient.get('/v1/payments/history'),
+        apiClient.get('/v1/dashboard/stats').catch(() => ({ data: null })),
       ]);
       const sortedPlans = [...(plansRes.data || [])].sort(
         (a: TierPlan, b: TierPlan) => (a.price || 0) - (b.price || 0)
       );
       setPlans(sortedPlans);
       setHistory(historyRes.data || []);
+      if (statsRes?.data?.tierQuota?.tierName) {
+        setLiveTierName(statsRes.data.tierQuota.tierName);
+      }
     } catch {
       message.error('Gagal memuat daftar paket upgrade');
     } finally {
