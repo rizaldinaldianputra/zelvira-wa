@@ -1,20 +1,15 @@
 import axios from 'axios';
 import { useAuthStore } from '../store/auth.store';
 
+export const PRODUCTION_API_URL = 'https://api-wa.zelvira.co.id/api';
+export const PRODUCTION_WAJS_URL = 'https://api-wa.zelvira.co.id';
+
 export function getApiUrl(): string {
-  if (process.env.NEXT_PUBLIC_API_URL) return process.env.NEXT_PUBLIC_API_URL;
-  if (typeof window !== 'undefined' && !['localhost', '127.0.0.1'].includes(window.location.hostname)) {
-    return 'https://api-wa.zelvira.co.id/api';
-  }
-  return 'http://localhost:8080/api';
+  return PRODUCTION_API_URL;
 }
 
 export function getWajsUrl(): string {
-  if (process.env.NEXT_PUBLIC_WAJS_URL) return process.env.NEXT_PUBLIC_WAJS_URL;
-  if (typeof window !== 'undefined' && !['localhost', '127.0.0.1'].includes(window.location.hostname)) {
-    return 'https://api-wa.zelvira.co.id';
-  }
-  return 'http://localhost:3001';
+  return PRODUCTION_WAJS_URL;
 }
 
 // Base URL for the Spring Boot backend
