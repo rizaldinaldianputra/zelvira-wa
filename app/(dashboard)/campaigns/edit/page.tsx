@@ -371,19 +371,69 @@ export default function EditCampaignPage() {
       </Form>
 
       <Modal
-        title={<div className="flex items-center gap-2"><RetweetOutlined className="text-blue-500" /> <span className="font-bold">Spintax Preview</span></div>}
+        title={<div className="flex items-center gap-2"><RetweetOutlined className="text-blue-500" /> <span className="font-bold">Spintax Preview &amp; Saran</span></div>}
         open={previewModalVisible}
-        onOk={() => setPreviewText(parseSpintax(form.getFieldValue('message') || ''))}
         onCancel={() => setPreviewModalVisible(false)}
-        okText="Spin Again"
-        cancelText="Tutup"
         centered
+        footer={[
+          <Button key="close" onClick={() => setPreviewModalVisible(false)}>
+            Tutup
+          </Button>,
+          <Button
+            key="apply"
+            onClick={() => {
+              form.setFieldValue('message', previewText);
+              message.success('Hasil preview diterapkan ke inputan pesan!');
+              setPreviewModalVisible(false);
+            }}
+          >
+            Terapkan ke Inputan
+          </Button>,
+          <Button
+            key="spin"
+            type="primary"
+            icon={<RetweetOutlined />}
+            onClick={() => setPreviewText(parseSpintax(form.getFieldValue('message') || ''))}
+          >
+            Spin Again
+          </Button>,
+        ]}
       >
-        <div className="bg-gray-50 p-4 rounded-xl border border-gray-200 mt-4 whitespace-pre-wrap text-gray-800">
-          {previewText}
-        </div>
-        <div className="text-xs text-gray-500 mt-3">
-          Ini adalah salah satu contoh acak dari kombinasi Spintax Anda. Tekan <strong>"Spin Again"</strong> untuk melihat variasi probabilitas lainnya.
+        <div className="space-y-4 mt-3">
+          <div>
+            <div className="text-xs font-semibold text-gray-600 mb-2">
+              💡 Klik Saran Spintax untuk langsung menyisipkan ke inputan pesan:
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {[
+                '{Halo|Hai|Selamat Pagi}',
+                '{Kak|Bapak/Ibu|Sobat}',
+                '{promo spesial|penawaran khusus|diskon menarik}',
+                '{yuk cek sekarang|balas pesan ini ya|info lengkap balas CHAT}',
+              ].map((snippet) => (
+                <Button
+                  key={snippet}
+                  size="small"
+                  className="!text-xs !rounded-lg border-emerald-200 text-emerald-700 hover:!border-emerald-400"
+                  onClick={() => {
+                    const current = form.getFieldValue('message') || '';
+                    const updated = current ? `${current} ${snippet}` : snippet;
+                    form.setFieldValue('message', updated);
+                    setPreviewText(parseSpintax(updated));
+                    message.success(`Disisipkan: ${snippet}`);
+                  }}
+                >
+                  + {snippet}
+                </Button>
+              ))}
+            </div>
+          </div>
+          <div className="bg-gray-50 p-4 rounded-xl border border-gray-200 whitespace-pre-wrap text-gray-800">
+            {previewText}
+          </div>
+          <div className="text-xs text-gray-500">
+            Tekan <strong>&quot;Spin Again&quot;</strong> untuk melihat variasi lain, atau klik saran di atas untuk menyisipkan ke template pesan.
+          </div>
         </div>
       </Modal>
     </div>

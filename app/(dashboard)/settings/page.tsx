@@ -13,6 +13,7 @@ import {
   Modal,
   Input,
   Alert,
+  Form,
 } from "antd";
 import {
   WhatsAppOutlined,
@@ -22,8 +23,12 @@ import {
   SendOutlined,
   ReloadOutlined,
   ThunderboltOutlined,
+  LockOutlined,
+  CopyOutlined,
+  UserOutlined,
 } from "@ant-design/icons";
-import { apiClient as axiosInstance } from "@/lib/axios";
+import { useRouter } from "next/navigation";
+import { apiClient as axiosInstance, getApiUrl } from "@/lib/axios";
 
 const { Title, Text } = Typography;
 
@@ -38,8 +43,13 @@ interface Device {
 }
 
 export default function SettingsPage() {
+  const router = useRouter();
   const [devices, setDevices] = useState<Device[]>([]);
   const [loadingInitial, setLoadingInitial] = useState(true);
+  const [accountInfo, setAccountInfo] = useState<any>(null);
+  const [quotaInfo, setQuotaInfo] = useState<any>(null);
+  const [changingPassword, setChangingPassword] = useState(false);
+  const [passwordForm] = Form.useForm();
   const [testModalOpen, setTestModalOpen] = useState(false);
   const [testingDevice, setTestingDevice] = useState<Device | null>(null);
   const [testTargetNumber, setTestTargetNumber] = useState("");
@@ -49,7 +59,37 @@ export default function SettingsPage() {
 
   useEffect(() => {
     fetchActiveDevices();
+    fetchAccountData();
   }, []);
+
+  const fetchAccountData = async () => {
+    try {
+      const [meRes, statsRes] = await Promise.all([
+        axiosInstance.get("/auth/me"),
+        axiosInstance.get("/v1/dashboard/stats").catch(() => ({ data: null })),
+      ]);
+      setAccountInfo(meRes.data || null);
+      setQuotaInfo(statsRes?.data?.tierQuota || null);
+    } catch (error) {
+      console.error("Failed to fetch account info", error);
+    }
+  };
+
+  const handleChangePassword = async (values: any) => {
+    setChangingPassword(true);
+    try {
+      const res = await axiosInstance.post("/auth/change-password", {
+        currentPassword: values.currentPassword,
+        newPassword: values.newPassword,
+      });
+      message.success(res.data?.message || "Password berhasil diperbarui!");
+      passwordForm.resetFields();
+    } catch (err: any) {
+      message.error(err?.response?.data?.message || "Gagal mengubah password.");
+    } finally {
+      setChangingPassword(false);
+    }
+  };
 
   const fetchActiveDevices = async () => {
     try {
@@ -233,37 +273,92 @@ export default function SettingsPage() {
           className="shadow-sm rounded-xl border-gray-100"
           styles={{ body: { padding: "20px" } }}
         >
-          <Title level={4} className="!mb-6">
-            Account Information
-          </Title>
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-lg">
+              <UserOutlined />
+            </div>
+            <Title level={4} className="!mb-0">
+              Account Information
+            </Title>
+          </div>
 
-          <div className="space-y-6">
-            <div>
-              <Text className="text-gray-500 text-xs uppercase font-bold tracking-wider mb-1 block">
-                Plan & Usage
-              </Text>
-              <div className="flex flex-wrap justify-between items-end gap-2 border-b border-gray-100 dark:border-slate-700 pb-3">
-                <span className="font-medium text-lg text-gray-800 dark:text-gray-200">
-                  Professional Plan
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 border-b border-gray-100 dark:border-slate-700 pb-4">
+              <div>
+                <Text className="text-gray-400 text-xs uppercase font-bold tracking-wider block">
+                  Username
+                </Text>
+                <span className="font-semibold text-gray-800 dark:text-gray-200">
+                  {accountInfo?.username || "-"}
                 </span>
-                <Tag color="purple">Active</Tag>
+              </div>
+              <div>
+                <Text className="text-gray-400 text-xs uppercase font-bold tracking-wider block">
+                  Email
+                </Text>
+                <span className="font-semibold text-gray-800 dark:text-gray-200 break-all">
+                  {accountInfo?.email || "-"}
+                </span>
+              </div>
+              <div>
+                <Text className="text-gray-400 text-xs uppercase font-bold tracking-wider block">
+                  No. WhatsApp / HP
+                </Text>
+                <span className="font-mono text-sm text-gray-800 dark:text-gray-200">
+                  {accountInfo?.phoneNumber || "-"}
+                </span>
+              </div>
+              <div>
+                <Text className="text-gray-400 text-xs uppercase font-bold tracking-wider block">
+                  Organisasi / Bisnis
+                </Text>
+                <span className="font-semibold text-gray-800 dark:text-gray-200">
+                  {accountInfo?.organizationName || "-"}
+                </span>
+              </div>
+              <div>
+                <Text className="text-gray-400 text-xs uppercase font-bold tracking-wider block">
+                  Role &amp; Verifikasi
+                </Text>
+                <Space size={4} className="mt-0.5">
+                  <Tag color="blue">{accountInfo?.role || "ROLE_USER"}</Tag>
+                  <Tag color={accountInfo?.isEmailVerified ? "success" : "warning"}>
+                    {accountInfo?.isEmailVerified ? "Verified" : "Unverified"}
+                  </Tag>
+                </Space>
+              </div>
+              <div>
+                <Text className="text-gray-400 text-xs uppercase font-bold tracking-wider block">
+                  Paket Aktif
+                </Text>
+                <div className="flex items-center gap-2 mt-0.5">
+                  <Tag color="green" className="font-bold">
+                    {quotaInfo?.tierName || accountInfo?.tierName || "Free"}
+                  </Tag>
+                </div>
               </div>
             </div>
 
             <div>
               <Text className="text-gray-500 text-xs uppercase font-bold tracking-wider mb-1 block">
-                Message Quota
+                Kuota Pesan Bulan Ini
               </Text>
               <div className="flex flex-wrap justify-between items-end gap-2 border-b border-gray-100 dark:border-slate-700 pb-3">
                 <span className="font-medium text-gray-800 dark:text-gray-200">
-                  8,500 / 10,000{" "}
-                  <span className="text-sm font-normal text-gray-400">
-                    messages
-                  </span>
+                  {quotaInfo?.usedMessagesThisMonth ?? 0} /{" "}
+                  {quotaInfo?.unlimited || quotaInfo?.maxMessagesPerMonth == null || quotaInfo?.maxMessagesPerMonth < 0
+                    ? "Unlimited"
+                    : quotaInfo.maxMessagesPerMonth}{" "}
+                  <span className="text-sm font-normal text-gray-400">messages</span>
                 </span>
-                <span className="text-blue-500 text-sm font-medium cursor-pointer">
-                  Upgrade
-                </span>
+                <Button
+                  type="link"
+                  size="small"
+                  onClick={() => router.push("/upgrade")}
+                  className="!p-0 text-emerald-600 font-semibold"
+                >
+                  Upgrade Paket
+                </Button>
               </div>
             </div>
 
@@ -273,9 +368,17 @@ export default function SettingsPage() {
               </Text>
               <div className="bg-gray-50 dark:bg-slate-800 p-3 rounded-lg border border-gray-200 dark:border-slate-700 flex justify-between items-center gap-2 mt-2">
                 <code className="text-xs text-gray-600 dark:text-slate-400 font-mono truncate">
-                  https://api.zelvira.com/wa/webhook
+                  {`${getApiUrl()}/v1/webhook/wa-log`}
                 </code>
-                <Button size="small" type="link">
+                <Button
+                  size="small"
+                  type="link"
+                  icon={<CopyOutlined />}
+                  onClick={() => {
+                    navigator.clipboard.writeText(`${getApiUrl()}/v1/webhook/wa-log`);
+                    message.success("Webhook URL disalin!");
+                  }}
+                >
                   Copy
                 </Button>
               </div>
@@ -283,6 +386,74 @@ export default function SettingsPage() {
           </div>
         </Card>
       </div>
+
+      {/* Change Password Card */}
+      <Card
+        className="shadow-sm rounded-xl border-gray-100 max-w-2xl"
+        styles={{ body: { padding: "20px" } }}
+      >
+        <div className="flex items-center gap-3 mb-5">
+          <div className="w-10 h-10 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-lg">
+            <LockOutlined />
+          </div>
+          <div>
+            <Title level={4} className="!mb-0">
+              Ganti Password
+            </Title>
+            <Text className="text-xs text-gray-400">
+              Perbarui password akun Anda secara berkala untuk keamanan
+            </Text>
+          </div>
+        </div>
+
+        <Form form={passwordForm} layout="vertical" onFinish={handleChangePassword}>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <Form.Item
+              name="currentPassword"
+              label="Password Lama"
+              rules={[{ required: true, message: "Masukkan password lama" }]}
+            >
+              <Input.Password placeholder="Password lama" />
+            </Form.Item>
+            <Form.Item
+              name="newPassword"
+              label="Password Baru"
+              rules={[
+                { required: true, message: "Masukkan password baru" },
+                { min: 6, message: "Minimal 6 karakter" },
+              ]}
+            >
+              <Input.Password placeholder="Minimal 6 karakter" />
+            </Form.Item>
+            <Form.Item
+              name="confirmPassword"
+              label="Konfirmasi Password"
+              dependencies={["newPassword"]}
+              rules={[
+                { required: true, message: "Ulangi password baru" },
+                ({ getFieldValue }) => ({
+                  validator(_, value) {
+                    if (!value || getFieldValue("newPassword") === value) {
+                      return Promise.resolve();
+                    }
+                    return Promise.reject(new Error("Konfirmasi password tidak cocok!"));
+                  },
+                }),
+              ]}
+            >
+              <Input.Password placeholder="Ulangi password baru" />
+            </Form.Item>
+          </div>
+          <Button
+            type="primary"
+            htmlType="submit"
+            loading={changingPassword}
+            className="bg-emerald-600 hover:!bg-emerald-700 rounded-lg font-semibold"
+          >
+            Simpan Password Baru
+          </Button>
+        </Form>
+      </Card>
 
       <Modal
         title={

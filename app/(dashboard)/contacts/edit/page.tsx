@@ -40,16 +40,18 @@ function EditContactForm() {
         const response = await apiClient.get(`/v1/contacts/${id}`);
         const data = response.data;
         let prefix = '62';
-        let phoneNum = data.phone || '';
-        
-        // Very basic parsing for common prefixes
-        const commonPrefixes = ['62', '60', '65', '1', '+62', '+60', '+65', '+1'];
-        for (const p of commonPrefixes) {
-           if (phoneNum.startsWith(p)) {
-              prefix = p.replace('+', '');
+        let phoneNum = String(data.phone || '').replace(/\D/g, '');
+        if (phoneNum.startsWith('0')) {
+          phoneNum = phoneNum.substring(1);
+        } else {
+          const commonPrefixes = ['62', '60', '65', '1'];
+          for (const p of commonPrefixes) {
+            if (phoneNum.startsWith(p)) {
+              prefix = p;
               phoneNum = phoneNum.substring(p.length);
               break;
-           }
+            }
+          }
         }
         
         const formattedData = {
@@ -72,15 +74,24 @@ function EditContactForm() {
   }, [id, form]);
 
   const onFinish = async (values: any) => {
+    if (!id) {
+      message.error('ID kontak tidak ditemukan.');
+      return;
+    }
     setLoading(true);
     try {
-      const payload = { ...values, phone: `${values.prefix}${values.phone}` };
+      const cleanNumber = String(values.phone || '').replace(/\D/g, '').replace(/^0+/, '');
+      const payload = {
+        name: values.name,
+        phone: `${values.prefix || '62'}${cleanNumber}`,
+        group: values.group ?? null,
+      };
       await apiClient.put(`/v1/contacts/${id}`, payload);
       message.success('Contact updated successfully!');
       queryClient.invalidateQueries({ queryKey: ['contacts'] });
       router.push('/contacts');
-    } catch {
-      message.error('Failed to update contact.');
+    } catch (err: any) {
+      message.error(err?.response?.data?.message || 'Failed to update contact.');
     } finally {
       setLoading(false);
     }
@@ -128,7 +139,6 @@ function EditContactForm() {
           </Form.Item>
 
           <Form.Item
-            name="phone"
             label={<span className="font-semibold text-gray-700">Phone Number</span>}
           >
             <Space.Compact style={{ width: '100%' }}>

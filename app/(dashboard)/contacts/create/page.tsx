@@ -38,8 +38,10 @@ export default function CreateContactPage() {
       message.success('Contact created successfully!');
       queryClient.invalidateQueries({ queryKey: ['contacts'] });
       router.push('/contacts');
-    } catch {
-      message.error('Failed to create contact.');
+    } catch (err: any) {
+      message.error(
+        err?.response?.data?.message || 'Gagal membuat kontak. Cek batas kuota tier Anda.'
+      );
     } finally {
       setLoading(false);
     }
