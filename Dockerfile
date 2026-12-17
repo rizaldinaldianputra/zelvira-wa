@@ -8,8 +8,8 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-ARG NEXT_PUBLIC_API_URL=http://localhost:8080/api
-ARG NEXT_PUBLIC_WAJS_URL=http://localhost:3001
+ARG NEXT_PUBLIC_API_URL=https://api-wa.zelvira.co.id/api
+ARG NEXT_PUBLIC_WAJS_URL=https://api-wa.zelvira.co.id
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_WAJS_URL=$NEXT_PUBLIC_WAJS_URL
 
