@@ -29,6 +29,8 @@ import { useAuthStore } from '../../../store/auth.store';
 interface Tier {
   id?: number;
   name: string;
+  price?: number | null;
+  description?: string | null;
   maxConnects?: number | null;
   maxSends?: number | null;
   maxImports?: number | null;
@@ -100,6 +102,8 @@ export default function TierManagementPage() {
     setEditingTier(null);
     form.setFieldsValue({
       name: '',
+      price: 0,
+      description: '',
       maxDevices: 1,
       maxContacts: 100,
       maxMessagesPerMonth: 500,
@@ -115,6 +119,8 @@ export default function TierManagementPage() {
     setEditingTier(tier);
     form.setFieldsValue({
       ...tier,
+      price: tier.price ?? 0,
+      description: tier.description ?? '',
       maxDevices: tier.maxDevices ?? tier.maxConnects,
       maxMessagesPerMonth: tier.maxMessagesPerMonth ?? tier.maxSends,
     });
@@ -176,6 +182,19 @@ export default function TierManagementPage() {
       fixed: 'left',
       width: 180,
       render: (value) => <Typography.Text strong>{value}</Typography.Text>,
+    },
+    {
+      title: 'Harga / Bulan',
+      dataIndex: 'price',
+      key: 'price',
+      render: (price?: number | null) =>
+        !price || price <= 0 ? (
+          <Tag color="green">Gratis</Tag>
+        ) : (
+          <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+            Rp {Number(price).toLocaleString('id-ID')}
+          </span>
+        ),
     },
     {
       title: 'Devices',
@@ -280,8 +299,27 @@ export default function TierManagementPage() {
         ]}
       >
         <Form form={form} layout="vertical" className="pt-4">
-          <Form.Item name="name" label="Tier Name" rules={[{ required: true, message: 'Tier name is required' }]}>
-            <Input placeholder="Free, Pro, Business" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+            <Form.Item name="name" label="Tier Name" rules={[{ required: true, message: 'Tier name is required' }]}>
+              <Input placeholder="Free, Starter, Pro, Business" />
+            </Form.Item>
+            <Form.Item
+              name="price"
+              label="Harga Paket (Rp / Bulan)"
+              tooltip="Isi 0 untuk paket gratis"
+              rules={[{ required: true, message: 'Harga wajib diisi' }]}
+            >
+              <InputNumber<number>
+                className="w-full"
+                min={0}
+                step={10000}
+                formatter={(val) => `Rp ${val ?? 0}`.replace(/\B(?=(\d{3})+(?!\d))/g, '.')}
+                parser={(val) => Number((val || '').replace(/Rp\s?|(\.*)/g, '')) || 0}
+              />
+            </Form.Item>
+          </div>
+          <Form.Item name="description" label="Deskripsi Paket (Opsional)">
+            <Input placeholder="Cocok untuk UMKM & bisnis berkembang..." />
           </Form.Item>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4">

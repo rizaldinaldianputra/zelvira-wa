@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Row, Col, Card, Tag, Typography, Progress, Table, Button } from "antd";
+import { Row, Col, Card, Tag, Typography, Progress, Table, Button, Modal } from "antd";
 import {
   ContactsOutlined,
   NotificationOutlined,
@@ -16,6 +16,9 @@ import {
   PieChartOutlined,
   RiseOutlined,
   SafetyCertificateOutlined,
+  WarningOutlined,
+  RocketOutlined,
+  ClockCircleOutlined,
 } from "@ant-design/icons";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
@@ -62,6 +65,7 @@ export default function DashboardPage() {
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
   const [mounted, setMounted] = useState(false);
+  const [quotaModalDismissed, setQuotaModalDismissed] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -160,6 +164,11 @@ export default function DashboardPage() {
       maxLabel: unlimited ? "∞" : q.max,
     };
   });
+
+  const exceededQuotas = !isUnlimitedTier
+    ? quotaCards.filter((q) => q.max !== null && q.max !== undefined && q.max > 0 && q.used >= q.max)
+    : [];
+  const showQuotaExceededModal = !isLoading && exceededQuotas.length > 0 && !quotaModalDismissed;
 
   const columns = [
     {
@@ -591,6 +600,64 @@ export default function DashboardPage() {
           className="border-none [&_.ant-table-thead_th]:!text-white"
         />
       </Card>
+
+      <Modal
+        open={showQuotaExceededModal}
+        onCancel={() => setQuotaModalDismissed(true)}
+        centered
+        width={520}
+        title={
+          <div className="flex items-center gap-2.5 text-amber-600 dark:text-amber-400 font-bold">
+            <WarningOutlined className="text-xl" />
+            <span>Kuota Paket {tierName} Telah Mencapai Batas</span>
+          </div>
+        }
+        footer={
+          <div className="flex flex-col sm:flex-row justify-end gap-2 pt-2">
+            <Button
+              size="large"
+              icon={<ClockCircleOutlined />}
+              onClick={() => setQuotaModalDismissed(true)}
+              className="rounded-xl"
+            >
+              Tunggu 1 Bulan ke Depan
+            </Button>
+            <Button
+              type="primary"
+              size="large"
+              icon={<RocketOutlined />}
+              onClick={() => router.push("/upgrade")}
+              className="btn-primary-gradient border-0 rounded-xl font-bold"
+            >
+              Upgrade Tier Sekarang
+            </Button>
+          </div>
+        }
+      >
+        <div className="space-y-3 py-2">
+          <p className="text-sm text-slate-600 dark:text-slate-300 m-0">
+            Pemakaian kuota akun Anda saat ini sudah mencapai batas maksimal pada paket{" "}
+            <strong>{tierName}</strong>:
+          </p>
+          <div className="space-y-2">
+            {exceededQuotas.map((q) => (
+              <div
+                key={q.label}
+                className="flex items-center justify-between px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-sm"
+              >
+                <span className="font-semibold text-rose-700 dark:text-rose-300">{q.label}</span>
+                <span className="font-bold font-mono text-rose-700 dark:text-rose-300">
+                  {q.used} / {q.max}
+                </span>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-slate-500 dark:text-slate-400 m-0">
+            Anda dapat menunggu reset kuota bulanan pada bulan berikutnya, atau melakukan{" "}
+            <strong>Upgrade Tier</strong> untuk langsung membuka kapasitas yang lebih besar.
+          </p>
+        </div>
+      </Modal>
     </div>
   );
 }

@@ -16,6 +16,7 @@ import {
   WhatsAppOutlined,
   RobotOutlined,
   ShopOutlined,
+  RocketOutlined,
 } from "@ant-design/icons";
 import { usePathname, useRouter } from "next/navigation";
 import { useUiStore } from "../../store/ui.store";
@@ -120,6 +121,10 @@ export function SidebarContent({
         ]
       : []),
     {
+      key: "upgrade",
+      item: getItem("Upgrade Paket", "/upgrade", <RocketOutlined className="!text-lg" />),
+    },
+    {
       key: "settings",
       item: getItem("Settings", "/settings", <SettingOutlined className="!text-lg" />),
     },
@@ -128,7 +133,7 @@ export function SidebarContent({
   const items: MenuItem[] = allMenuItems
     .filter(({ key }) => {
       if (hasAllAccess) return true;
-      if (key === "dashboard") return true;
+      if (key === "dashboard" || key === "upgrade") return true;
       return accessible.includes(key);
     })
     .map(({ item }) => item);

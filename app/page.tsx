@@ -38,12 +38,7 @@ import {
   BookOutlined,
   ApartmentOutlined,
 } from "@ant-design/icons";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  AnimatePresence,
-} from "framer-motion";
+import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { useTheme } from "next-themes";
 import { MoonOutlined, SunOutlined } from "@ant-design/icons";
 import { useUmkmStore } from "../store/umkm.store";
@@ -91,9 +86,7 @@ export default function LandingPage() {
   // Use a slight fallback if theme is undefined initially
   const isDark =
     theme === "dark" ||
-    (!theme &&
-      window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches);
+    (!theme && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
 
   const handleCopyCode = (text: string, key: string) => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
@@ -118,8 +111,7 @@ export default function LandingPage() {
       ],
       route: "/devices",
       color: "from-emerald-500 to-green-500",
-      tagColor:
-        "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300",
+      tagColor: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300",
     },
     {
       id: "contacts",
@@ -135,8 +127,7 @@ export default function LandingPage() {
       ],
       route: "/contacts",
       color: "from-green-500 to-teal-500",
-      tagColor:
-        "bg-green-100 text-green-700 dark:bg-green-500/20 dark:text-green-300",
+      tagColor: "bg-green-100 text-green-700 dark:bg-green-500/20 dark:text-green-300",
     },
     {
       id: "groups",
@@ -152,8 +143,7 @@ export default function LandingPage() {
       ],
       route: "/groups",
       color: "from-teal-500 to-emerald-500",
-      tagColor:
-        "bg-teal-100 text-teal-700 dark:bg-teal-500/20 dark:text-teal-300",
+      tagColor: "bg-teal-100 text-teal-700 dark:bg-teal-500/20 dark:text-teal-300",
     },
     {
       id: "autoresponder",
@@ -169,8 +159,7 @@ export default function LandingPage() {
       ],
       route: "/autoresponder",
       color: "from-teal-500 to-purple-500",
-      tagColor:
-        "bg-teal-100 text-teal-700 dark:bg-teal-500/20 dark:text-teal-300",
+      tagColor: "bg-teal-100 text-teal-700 dark:bg-teal-500/20 dark:text-teal-300",
     },
     {
       id: "ai-assistant",
@@ -186,8 +175,7 @@ export default function LandingPage() {
       ],
       route: "/ai-assistant",
       color: "from-purple-500 to-pink-500",
-      tagColor:
-        "bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300",
+      tagColor: "bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300",
     },
     {
       id: "campaigns",
@@ -203,8 +191,7 @@ export default function LandingPage() {
       ],
       route: "/campaigns",
       color: "from-rose-500 to-orange-500",
-      tagColor:
-        "bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300",
+      tagColor: "bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300",
     },
     {
       id: "schedule",
@@ -220,8 +207,7 @@ export default function LandingPage() {
       ],
       route: "/schedule",
       color: "from-amber-500 to-yellow-500",
-      tagColor:
-        "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300",
+      tagColor: "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300",
     },
     {
       id: "logs",
@@ -237,8 +223,7 @@ export default function LandingPage() {
       ],
       route: "/logs",
       color: "from-emerald-500 to-green-500",
-      tagColor:
-        "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300",
+      tagColor: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300",
     },
     {
       id: "products",
@@ -254,8 +239,7 @@ export default function LandingPage() {
       ],
       route: "/master-data/products",
       color: "from-emerald-600 to-violet-600",
-      tagColor:
-        "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300",
+      tagColor: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300",
     },
     {
       id: "settings",
@@ -270,10 +254,8 @@ export default function LandingPage() {
         "Konfigurasi URL callback Webhook instan",
       ],
       route: "/settings",
-      color:
-        "from-slate-700 to-slate-900 dark:from-slate-600 dark:to-green-800",
-      tagColor:
-        "bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300",
+      color: "from-slate-700 to-slate-900 dark:from-slate-600 dark:to-green-800",
+      tagColor: "bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300",
     },
   ];
 
@@ -391,8 +373,7 @@ export default function LandingPage() {
       name: "Starter UMKM",
       price: "Rp 99.000",
       period: "/bulan",
-      description:
-        "Cocok untuk pelaku bisnis kecil yang baru memulai otomatisasi penjualan.",
+      description: "Cocok untuk pelaku bisnis kecil yang baru memulai otomatisasi penjualan.",
       features: [
         "1 Device WhatsApp",
         "2.500 Pesan / bulan",
@@ -408,8 +389,7 @@ export default function LandingPage() {
       name: "Business Pro",
       price: "Rp 299.000",
       period: "/bulan",
-      description:
-        "Paling populer untuk bisnis retail, agen, dan UMKM berkembang.",
+      description: "Paling populer untuk bisnis retail, agen, dan UMKM berkembang.",
       features: [
         "3 Device WhatsApp",
         "25.000 Pesan / bulan",
@@ -426,8 +406,7 @@ export default function LandingPage() {
       name: "Enterprise Hub",
       price: "Kustom",
       period: "",
-      description:
-        "Infrastruktur khusus untuk korporasi dan platform SaaS multi-tenant.",
+      description: "Infrastruktur khusus untuk korporasi dan platform SaaS multi-tenant.",
       features: [
         "Device WA Unlimited",
         "Pesan Tanpa Batas",
@@ -511,16 +490,16 @@ export default function LandingPage() {
 
             {/* Headline */}
             <h1 className="text-5xl md:text-8xl font-black tracking-tight leading-[1.08] mb-8 text-slate-900 dark:text-white">
-              The Ultimate <br />
+              Unofficial
+              <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-green-500 to-teal-600 dark:from-emerald-400 dark:via-green-400 dark:to-teal-400 drop-shadow-[0_2px_15px_rgba(16,185,129,0.2)] dark:drop-shadow-[0_2px_15px_rgba(16,185,129,0.15)]">
                 WhatsApp API Gateway
               </span>
             </h1>
 
             <p className="text-lg md:text-2xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto mb-12 leading-relaxed font-medium">
-              Infrastruktur broadcast & notifikasi terkuat untuk Pebisnis,
-              Enterprise, dan Developer. Skala jutaan pesan dengan latensi
-              milidetik.
+              Infrastruktur broadcast & notifikasi terkuat untuk Pebisnis, Enterprise, dan
+              Developer. Skala jutaan pesan dengan latensi milidetik.
             </p>
 
             <div className="flex flex-col sm:flex-row justify-center gap-5 mb-20">
@@ -561,8 +540,8 @@ export default function LandingPage() {
                 <div>
                   <div className="font-bold text-sm">Zelvira Store Bot</div>
                   <div className="text-[10px] text-white/80 flex items-center gap-1">
-                    <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>{" "}
-                    Online (Auto-Reply Active)
+                    <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> Online
+                    (Auto-Reply Active)
                   </div>
                 </div>
               </div>
@@ -576,11 +555,8 @@ export default function LandingPage() {
                   transition={{ delay: 1 }}
                   className="bg-white dark:bg-[#202c33] text-slate-800 dark:text-slate-200 p-3 rounded-2xl rounded-tl-none shadow-sm max-w-[85%] self-start text-sm"
                 >
-                  Halo! Pesanan <b>#INV-992</b> Anda telah kami terima dan
-                  sedang diproses. 📦
-                  <div className="text-[9px] text-slate-400 text-right mt-1">
-                    10:00
-                  </div>
+                  Halo! Pesanan <b>#INV-992</b> Anda telah kami terima dan sedang diproses. 📦
+                  <div className="text-[9px] text-slate-400 text-right mt-1">10:00</div>
                 </motion.div>
 
                 <motion.div
@@ -591,10 +567,7 @@ export default function LandingPage() {
                 >
                   Terima kasih, ditunggu resinya ya min 🙏
                   <div className="text-[9px] text-green-700 dark:text-green-300 text-right mt-1 flex justify-end gap-1 items-center">
-                    10:02{" "}
-                    <span className="text-emerald-500 font-bold text-xs">
-                      ✓✓
-                    </span>
+                    10:02 <span className="text-emerald-500 font-bold text-xs">✓✓</span>
                   </div>
                 </motion.div>
 
@@ -604,14 +577,10 @@ export default function LandingPage() {
                   transition={{ delay: 4 }}
                   className="bg-white dark:bg-[#202c33] text-slate-800 dark:text-slate-200 p-3 rounded-2xl rounded-tl-none shadow-sm max-w-[85%] self-start text-sm"
                 >
-                  Tentu! Berikut nomor resi Anda: <b>JNT-88910293</b>. Anda bisa
-                  melacaknya langsung melalui tautan berikut:{" "}
-                  <span className="text-emerald-500 underline cursor-pointer">
-                    Lacak Paket
-                  </span>
-                  <div className="text-[9px] text-slate-400 text-right mt-1">
-                    10:03
-                  </div>
+                  Tentu! Berikut nomor resi Anda: <b>JNT-88910293</b>. Anda bisa melacaknya langsung
+                  melalui tautan berikut:{" "}
+                  <span className="text-emerald-500 underline cursor-pointer">Lacak Paket</span>
+                  <div className="text-[9px] text-slate-400 text-right mt-1">10:03</div>
                 </motion.div>
 
                 <motion.div
@@ -630,12 +599,7 @@ export default function LandingPage() {
                   Ketik pesan...
                 </div>
                 <div className="w-10 h-10 rounded-full bg-[#00a884] flex items-center justify-center text-white shadow-md">
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="20"
-                    height="20"
-                    fill="currentColor"
-                  >
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
                     <path d="M1.101 21.757L23.8 12.028 1.101 2.3l.011 7.912 13.623 1.816-13.623 1.817-.011 7.912z"></path>
                   </svg>
                 </div>
@@ -653,12 +617,8 @@ export default function LandingPage() {
                 <CheckCircleFilled />
               </div>
               <div className="text-left">
-                <div className="text-xs font-bold text-slate-800 dark:text-white">
-                  Delivered
-                </div>
-                <div className="text-[10px] text-slate-500 font-mono">
-                  200ms latency
-                </div>
+                <div className="text-xs font-bold text-slate-800 dark:text-white">Delivered</div>
+                <div className="text-[10px] text-slate-500 font-mono">200ms latency</div>
               </div>
             </motion.div>
 
@@ -672,12 +632,8 @@ export default function LandingPage() {
                 <RobotOutlined />
               </div>
               <div className="text-left">
-                <div className="text-xs font-bold text-slate-800 dark:text-white">
-                  Auto Reply
-                </div>
-                <div className="text-[10px] text-slate-500 font-mono">
-                  Active Node
-                </div>
+                <div className="text-xs font-bold text-slate-800 dark:text-white">Auto Reply</div>
+                <div className="text-[10px] text-slate-500 font-mono">Active Node</div>
               </div>
             </motion.div>
           </motion.div>
@@ -699,8 +655,8 @@ export default function LandingPage() {
                 Arsitektur Pengiriman Pesan
               </h2>
               <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto font-medium">
-                Visualisasi aliran data real-time bagaimana Zelvira Engine
-                memproses ribuan pesan ke WhatsApp secara asinkron.
+                Visualisasi aliran data real-time bagaimana Zelvira Engine memproses ribuan pesan ke
+                WhatsApp secara asinkron.
               </p>
             </motion.div>
 
@@ -740,8 +696,7 @@ export default function LandingPage() {
                       Kirim Payload
                     </h3>
                     <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 font-medium">
-                      Hit API Zelvira atau gunakan Dashboard Admin untuk
-                      mengirim pesan.
+                      Hit API Zelvira atau gunakan Dashboard Admin untuk mengirim pesan.
                     </p>
                   </div>
                 </motion.div>
@@ -770,8 +725,8 @@ export default function LandingPage() {
                       Smart Queuing
                     </h3>
                     <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 font-medium">
-                      Engine menampung jutaan antrean dan mendistribusikan
-                      secara asinkron dengan jeda aman.
+                      Engine menampung jutaan antrean dan mendistribusikan secara asinkron dengan
+                      jeda aman.
                     </p>
                   </div>
                 </motion.div>
@@ -796,8 +751,7 @@ export default function LandingPage() {
                       WhatsApp Node
                     </h3>
                     <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 font-medium">
-                      Device WA Anda yang tersambung mengeksekusi pengiriman E2E
-                      Encrypted.
+                      Device WA Anda yang tersambung mengeksekusi pengiriman E2E Encrypted.
                     </p>
                   </div>
                 </motion.div>
@@ -818,12 +772,9 @@ export default function LandingPage() {
                     <div className="inline-block px-3 py-1 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-500 mb-2 font-mono">
                       4. CALLBACK
                     </div>
-                    <h3 className="font-black text-slate-900 dark:text-white text-lg">
-                      Delivered
-                    </h3>
+                    <h3 className="font-black text-slate-900 dark:text-white text-lg">Delivered</h3>
                     <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 font-medium">
-                      Pesan diterima. Webhook menembakkan status (Sent/Read)
-                      kembali ke server Anda.
+                      Pesan diterima. Webhook menembakkan status (Sent/Read) kembali ke server Anda.
                     </p>
                   </div>
                 </motion.div>
@@ -856,9 +807,9 @@ export default function LandingPage() {
                 Dokumentasi Project Sekarang
               </h2>
               <p className="text-slate-600 dark:text-slate-400 text-base md:text-lg max-w-3xl mx-auto font-medium leading-relaxed">
-                Panduan arsitektur modern dan referensi REST API ZelviraWA
-                Gateway. Menghubungkan engine microservice Node.js WhatsApp,
-                backend Spring Boot 3 core, AI Assistant, dan web console.
+                Panduan arsitektur modern dan referensi REST API ZelviraWA Gateway. Menghubungkan
+                engine microservice Node.js WhatsApp, backend Spring Boot 3 core, AI Assistant, dan
+                web console.
               </p>
             </motion.div>
 
@@ -871,8 +822,7 @@ export default function LandingPage() {
                   port: "Port 8080",
                   tag: "Java 21 REST API",
                   desc: "API gateway sentral, Spring Security JWT, scheduler queue, audit trail logs, dan PostgreSQL database.",
-                  color:
-                    "border-emerald-500/30 text-emerald-600 dark:text-green-400",
+                  color: "border-emerald-500/30 text-emerald-600 dark:text-green-400",
                 },
                 {
                   icon: <WhatsAppOutlined className="text-2xl" />,
@@ -880,8 +830,7 @@ export default function LandingPage() {
                   port: "Port 3001",
                   tag: "Microservice Baileys",
                   desc: "Penanganan sesi multi-device, streaming QR code via Socket.IO, dan socket pengiriman pesan aman.",
-                  color:
-                    "border-emerald-500/30 text-emerald-600 dark:text-emerald-400",
+                  color: "border-emerald-500/30 text-emerald-600 dark:text-emerald-400",
                 },
                 {
                   icon: <ThunderboltOutlined className="text-2xl" />,
@@ -889,8 +838,7 @@ export default function LandingPage() {
                   port: "LiteLLM / OpenRouter",
                   tag: "Multi-Model LLM",
                   desc: "Integrasi cerdas GPT-4o, Claude 3.5 Sonnet, Gemini 1.5, dan Llama 3 untuk customer service otomatis.",
-                  color:
-                    "border-purple-500/30 text-purple-600 dark:text-purple-400",
+                  color: "border-purple-500/30 text-purple-600 dark:text-purple-400",
                 },
                 {
                   icon: <LaptopOutlined className="text-2xl" />,
@@ -898,8 +846,7 @@ export default function LandingPage() {
                   port: "Port 3000",
                   tag: "Modern Dashboard",
                   desc: "Dashboard interaktif dengan Ant Design, live chat dua arah, manajemen grup kontak, dan dark mode.",
-                  color:
-                    "border-green-500/30 text-green-600 dark:text-green-300",
+                  color: "border-green-500/30 text-green-600 dark:text-green-300",
                 },
               ].map((stack, idx) => (
                 <div
@@ -938,26 +885,20 @@ export default function LandingPage() {
                     </span>
                   </h3>
                   <p className="text-sm text-slate-600 dark:text-slate-400 font-medium mt-1">
-                    Uji spesifikasi payload request dan response riil dari
-                    backend ZelviraWA Gateway.
+                    Uji spesifikasi payload request dan response riil dari backend ZelviraWA
+                    Gateway.
                   </p>
                 </div>
 
                 <div className="flex flex-wrap gap-2">
                   <Link href="/docs/api">
-                    <Button className="rounded-xl font-bold text-xs">
-                      Buka REST API Docs →
-                    </Button>
+                    <Button className="rounded-xl font-bold text-xs">Buka REST API Docs →</Button>
                   </Link>
                   <Link href="/docs/webhook">
-                    <Button className="rounded-xl font-bold text-xs">
-                      Webhook Docs →
-                    </Button>
+                    <Button className="rounded-xl font-bold text-xs">Webhook Docs →</Button>
                   </Link>
                   <Link href="/docs/sdk">
-                    <Button className="rounded-xl font-bold text-xs">
-                      Node.js SDK →
-                    </Button>
+                    <Button className="rounded-xl font-bold text-xs">Node.js SDK →</Button>
                   </Link>
                 </div>
               </div>
@@ -1002,10 +943,7 @@ export default function LandingPage() {
 
                   <button
                     onClick={() =>
-                      handleCopyCode(
-                        apiDocsData[activeApiDoc].request,
-                        `req-${activeApiDoc}`,
-                      )
+                      handleCopyCode(apiDocsData[activeApiDoc].request, `req-${activeApiDoc}`)
                     }
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-white/10 hover:bg-slate-50 dark:hover:bg-white/20 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/10 transition-all"
                   >
@@ -1036,9 +974,7 @@ export default function LandingPage() {
                       <span>Headers: Bearer Token</span>
                     </div>
                     <div className="bg-slate-900 dark:bg-[#03060f] border border-slate-800 rounded-2xl p-5 overflow-x-auto text-xs font-mono text-green-300 shadow-inner">
-                      <pre className="leading-relaxed">
-                        {apiDocsData[activeApiDoc].request}
-                      </pre>
+                      <pre className="leading-relaxed">{apiDocsData[activeApiDoc].request}</pre>
                     </div>
                   </div>
 
@@ -1049,9 +985,7 @@ export default function LandingPage() {
                       <span>Content-Type: application/json</span>
                     </div>
                     <div className="bg-slate-900 dark:bg-[#03060f] border border-slate-800 rounded-2xl p-5 overflow-x-auto text-xs font-mono text-emerald-400 shadow-inner">
-                      <pre className="leading-relaxed">
-                        {apiDocsData[activeApiDoc].response}
-                      </pre>
+                      <pre className="leading-relaxed">{apiDocsData[activeApiDoc].response}</pre>
                     </div>
                   </div>
                 </div>
@@ -1104,8 +1038,8 @@ export default function LandingPage() {
                 Teknologi Kelas Enterprise
               </h2>
               <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto font-medium">
-                Arsitektur modern yang dibangun untuk performa tinggi, keamanan
-                data, dan stabilitas operasional bisnis Anda.
+                Arsitektur modern yang dibangun untuk performa tinggi, keamanan data, dan stabilitas
+                operasional bisnis Anda.
               </p>
             </motion.div>
 
@@ -1184,9 +1118,9 @@ export default function LandingPage() {
                 Fitur Admin Console & Gateway
               </h2>
               <p className="text-slate-600 dark:text-slate-400 text-base md:text-lg max-w-3xl mx-auto font-medium leading-relaxed">
-                Eksplorasi modul lengkap yang siap pakai di dalam Dashboard
-                Admin ZelviraWA. Dari manajemen perangkat WhatsApp, obrolan live
-                chat, asisten AI pintar, hingga otomasi siaran massal.
+                Eksplorasi modul lengkap yang siap pakai di dalam Dashboard Admin ZelviraWA. Dari
+                manajemen perangkat WhatsApp, obrolan live chat, asisten AI pintar, hingga otomasi
+                siaran massal.
               </p>
             </motion.div>
 
@@ -1217,9 +1151,7 @@ export default function LandingPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
               {adminFeatures
                 .filter(
-                  (item) =>
-                    activeAdminCategory === "all" ||
-                    item.category === activeAdminCategory,
+                  (item) => activeAdminCategory === "all" || item.category === activeAdminCategory,
                 )
                 .map((feature, idx) => (
                   <motion.div
@@ -1273,8 +1205,7 @@ export default function LandingPage() {
                       </span>
                       <Link href="/login">
                         <span className="text-xs font-bold text-emerald-600 dark:text-green-400 group-hover:underline flex items-center gap-1">
-                          Akses Menu{" "}
-                          <ArrowRightOutlined className="text-[10px]" />
+                          Akses Menu <ArrowRightOutlined className="text-[10px]" />
                         </span>
                       </Link>
                     </div>
@@ -1289,9 +1220,8 @@ export default function LandingPage() {
                   Siap Memaksimalkan Operasional WhatsApp Anda?
                 </h3>
                 <p className="text-white/80 text-sm md:text-base font-medium">
-                  Masuk ke Dashboard Console sekarang untuk menghubungkan
-                  perangkat, menguji balasan otomatis, atau mulai kampanye
-                  siaran massal.
+                  Masuk ke Dashboard Console sekarang untuk menghubungkan perangkat, menguji balasan
+                  otomatis, atau mulai kampanye siaran massal.
                 </p>
               </div>
 
@@ -1332,15 +1262,14 @@ export default function LandingPage() {
                 </h2>
 
                 <p className="text-slate-600 dark:text-slate-400 text-lg leading-relaxed mb-6 font-medium">
-                  ZelixaWA memberdayakan ribuan pebisnis untuk mengelola katalog
-                  mereka dan menerima pesanan langsung via gateway WhatsApp.
+                  ZelixaWA memberdayakan ribuan pebisnis untuk mengelola katalog mereka dan menerima
+                  pesanan langsung via gateway WhatsApp.
                 </p>
 
                 <p className="text-slate-600 dark:text-slate-400 text-base leading-relaxed mb-8">
-                  Sebagai admin, Anda dapat mengaktifkan fitur{" "}
-                  <b>Showcase Partner</b> di Dashboard Console untuk
-                  mendaftarkan katalog produk bisnis Anda agar tampil secara
-                  live di halaman ini.
+                  Sebagai admin, Anda dapat mengaktifkan fitur <b>Showcase Partner</b> di Dashboard
+                  Console untuk mendaftarkan katalog produk bisnis Anda agar tampil secara live di
+                  halaman ini.
                 </p>
 
                 <div className="p-5 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl flex items-center gap-5 shadow-lg shadow-slate-200/50 dark:shadow-none">
@@ -1352,8 +1281,7 @@ export default function LandingPage() {
                       Direct-to-WhatsApp Ordering
                     </div>
                     <div className="text-xs text-slate-600 dark:text-slate-400 font-medium">
-                      Pelanggan klik pesanan, otomatis diarahkan ke chat
-                      terformat.
+                      Pelanggan klik pesanan, otomatis diarahkan ke chat terformat.
                     </div>
                   </div>
                 </div>
@@ -1432,8 +1360,7 @@ export default function LandingPage() {
                                   rel="noopener noreferrer"
                                   className={`px-4 py-2 rounded-xl text-xs font-black text-white flex items-center gap-2 shadow-md ${isDark ? getPartnerBtnClass(umkmStore.themeColor) : "bg-emerald-600 hover:bg-emerald-700"}`}
                                 >
-                                  <WhatsAppOutlined className="text-base" />{" "}
-                                  Pesan
+                                  <WhatsAppOutlined className="text-base" /> Pesan
                                 </a>
                               </div>
                             </div>
@@ -1452,9 +1379,7 @@ export default function LandingPage() {
                         <span>🚀 Diaktifkan via ZelixaWA Hub</span>
                         <span className="flex items-center gap-1">
                           <CheckCircleFilled
-                            className={
-                              isDark ? "text-green-500" : "text-emerald-500"
-                            }
+                            className={isDark ? "text-green-500" : "text-emerald-500"}
                           />{" "}
                           Verified Store
                         </span>
@@ -1469,13 +1394,10 @@ export default function LandingPage() {
                       className="relative z-10 bg-white/90 dark:bg-slate-900/90 text-slate-900 dark:text-white p-10 rounded-[3rem] border border-slate-200 dark:border-white/10 backdrop-blur-2xl shadow-2xl text-center py-20"
                     >
                       <ShopOutlined className="text-6xl text-slate-300 dark:text-gray-600 mb-6 animate-bounce" />
-                      <h3 className="text-2xl font-black mb-3">
-                        Live Showcase Nonaktif
-                      </h3>
+                      <h3 className="text-2xl font-black mb-3">Live Showcase Nonaktif</h3>
                       <p className="text-sm text-slate-500 dark:text-gray-400 max-w-md mx-auto mb-8 font-medium leading-relaxed">
-                        Masuk ke menu admin console, atur profil bisnis Anda,
-                        dan nyalakan saklar Integrasi untuk menampilkan
-                        storefront interaktif Anda secara live di sini.
+                        Masuk ke menu admin console, atur profil bisnis Anda, dan nyalakan saklar
+                        Integrasi untuk menampilkan storefront interaktif Anda secara live di sini.
                       </p>
                       <Link href="/login">
                         <Button
@@ -1508,8 +1430,8 @@ export default function LandingPage() {
                 Pilihan Paket Berlangganan
               </h2>
               <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto font-medium">
-                Pilih kapasitas pengiriman yang sesuai dengan ukuran dan
-                kebutuhan operasional bisnis Anda.
+                Pilih kapasitas pengiriman yang sesuai dengan ukuran dan kebutuhan operasional
+                bisnis Anda.
               </p>
             </motion.div>
 
@@ -1542,9 +1464,7 @@ export default function LandingPage() {
                     <span className="text-5xl font-black text-slate-900 dark:text-white tracking-tight">
                       {tier.price}
                     </span>
-                    <span className="text-slate-500 font-bold mb-2 text-sm">
-                      {tier.period}
-                    </span>
+                    <span className="text-slate-500 font-bold mb-2 text-sm">{tier.period}</span>
                   </div>
 
                   <p className="text-slate-600 dark:text-slate-400 mb-8 text-sm h-14 leading-relaxed font-medium">
