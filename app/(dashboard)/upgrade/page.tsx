@@ -167,13 +167,6 @@ export default function UpgradePage() {
       const res = await apiClient.post('/v1/payments/upgrade', { tierId: plan.id });
       const data = res.data || {};
 
-      if (data.freeSwitch) {
-        message.success(data.message || `Paket berhasil diubah ke ${plan.name}`);
-        await refreshUserProfile();
-        await loadData();
-        return;
-      }
-
       const { orderId, snapToken, redirectUrl, clientKey, isProduction } = data;
       if (snapToken && clientKey) {
         try {
@@ -319,14 +312,14 @@ export default function UpgradePage() {
                     size="large"
                     block
                     icon={<RocketOutlined />}
-                    disabled={isCurrent}
+                    disabled={isCurrent || price <= 0}
                     loading={processingTierId === plan.id}
                     onClick={() => handleUpgrade(plan)}
                     className={`!h-11 !rounded-xl font-bold ${
-                      !isCurrent ? 'btn-primary-gradient border-0 shadow-md' : ''
+                      !isCurrent && price > 0 ? 'btn-primary-gradient border-0 shadow-md' : ''
                     }`}
                   >
-                    {isCurrent ? 'Paket Saat Ini' : price <= 0 ? 'Pilih Paket Gratis' : 'Upgrade via Midtrans'}
+                    {isCurrent ? 'Paket Saat Ini' : price <= 0 ? 'Paket Dasar (Gratis)' : 'Upgrade via Midtrans'}
                   </Button>
                 </Card>
               </Col>
