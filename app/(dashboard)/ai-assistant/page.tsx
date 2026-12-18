@@ -32,7 +32,9 @@ const label = "mb-2 block text-sm font-medium text-slate-700 dark:text-slate-200
 const heading = "text-base font-semibold text-slate-900 dark:text-white";
 const muted = "text-sm text-slate-500 dark:text-slate-400";
 
-function getProviderKey(providerOrModel: string): "gemini" | "openai" | "anthropic" | "deepseek" | "groq" | "nvidia" | "custom" {
+function getProviderKey(
+  providerOrModel: string,
+): "gemini" | "openai" | "anthropic" | "deepseek" | "groq" | "nvidia" | "custom" {
   const s = (providerOrModel || "").toLowerCase();
   if (s.includes("gemini") || s.includes("google")) return "gemini";
   if (s.includes("claude") || s.includes("anthropic")) return "anthropic";
@@ -54,7 +56,14 @@ function ProviderLogo({ name, size = 18 }: { name: string; size?: number }) {
             fill="url(#geminiGrad)"
           />
           <defs>
-            <linearGradient id="geminiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+            <linearGradient
+              id="geminiGrad"
+              x1="2"
+              y1="2"
+              x2="22"
+              y2="22"
+              gradientUnits="userSpaceOnUse"
+            >
               <stop stopColor="#4285F4" />
               <stop offset="1" stopColor="#9B72CB" />
             </linearGradient>
@@ -65,7 +74,10 @@ function ProviderLogo({ name, size = 18 }: { name: string; size?: number }) {
       return (
         <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className="shrink-0">
           <rect width="24" height="24" rx="6" fill="#D97757" />
-          <path d="M13.6 6.5H11.1L7 17.5H9.3L10.2 15H14.5L15.4 17.5H17.8L13.6 6.5ZM10.9 13.1L12.35 9L13.8 13.1H10.9Z" fill="white" />
+          <path
+            d="M13.6 6.5H11.1L7 17.5H9.3L10.2 15H14.5L15.4 17.5H17.8L13.6 6.5ZM10.9 13.1L12.35 9L13.8 13.1H10.9Z"
+            fill="white"
+          />
         </svg>
       );
     case "openai":
@@ -101,7 +113,13 @@ function ProviderLogo({ name, size = 18 }: { name: string; size?: number }) {
       return (
         <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className="shrink-0">
           <rect width="24" height="24" rx="6" fill="#475569" />
-          <path d="M9 8L5 12L9 16M15 8L19 12L15 16" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d="M9 8L5 12L9 16M15 8L19 12L15 16"
+            stroke="white"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
       );
   }
@@ -388,7 +406,8 @@ export default function AiAssistantPage() {
     if (testingConnection) return;
     const activeKeyVal = getActiveKeyInfo().key?.trim() || "";
     const activeBase = useCustomRouter ? customBaseUrl.trim() : undefined;
-    const activeModel = useCustomRouter && customModelName.trim() ? customModelName.trim() : selectedModel;
+    const activeModel =
+      useCustomRouter && customModelName.trim() ? customModelName.trim() : selectedModel;
 
     if (!activeKeyVal) {
       message.warning(`Silakan isi API Key (${getActiveKeyInfo().provider}) terlebih dahulu.`);
@@ -688,7 +707,7 @@ export default function AiAssistantPage() {
                                           (m) =>
                                             m.provider?.toLowerCase().includes(prov.key) ||
                                             m.id?.toLowerCase().includes(prov.match) ||
-                                            m.name?.toLowerCase().includes(prov.match)
+                                            m.name?.toLowerCase().includes(prov.match),
                                         );
                                         if (found) setSelectedModel(found.id);
                                       }}
