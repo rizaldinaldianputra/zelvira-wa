@@ -11,6 +11,7 @@ import {
   Slider,
   Spin,
   Switch,
+  Tabs,
   message,
 } from "antd";
 import {
@@ -30,6 +31,81 @@ const panel =
 const label = "mb-2 block text-sm font-medium text-slate-700 dark:text-slate-200";
 const heading = "text-base font-semibold text-slate-900 dark:text-white";
 const muted = "text-sm text-slate-500 dark:text-slate-400";
+
+function getProviderKey(providerOrModel: string): "gemini" | "openai" | "anthropic" | "deepseek" | "groq" | "nvidia" | "custom" {
+  const s = (providerOrModel || "").toLowerCase();
+  if (s.includes("gemini") || s.includes("google")) return "gemini";
+  if (s.includes("claude") || s.includes("anthropic")) return "anthropic";
+  if (s.includes("deepseek")) return "deepseek";
+  if (s.includes("groq") || s.includes("llama")) return "groq";
+  if (s.includes("nvidia")) return "nvidia";
+  if (s.includes("openai") || s.includes("gpt")) return "openai";
+  return "custom";
+}
+
+function ProviderLogo({ name, size = 18 }: { name: string; size?: number }) {
+  const key = getProviderKey(name);
+  switch (key) {
+    case "gemini":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className="shrink-0">
+          <path
+            d="M12 2C12.8 7.2 16.8 11.2 22 12C16.8 12.8 12.8 16.8 12 22C11.2 16.8 7.2 12.8 2 12C7.2 11.2 11.2 7.2 12 2Z"
+            fill="url(#geminiGrad)"
+          />
+          <defs>
+            <linearGradient id="geminiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#4285F4" />
+              <stop offset="1" stopColor="#9B72CB" />
+            </linearGradient>
+          </defs>
+        </svg>
+      );
+    case "anthropic":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className="shrink-0">
+          <rect width="24" height="24" rx="6" fill="#D97757" />
+          <path d="M13.6 6.5H11.1L7 17.5H9.3L10.2 15H14.5L15.4 17.5H17.8L13.6 6.5ZM10.9 13.1L12.35 9L13.8 13.1H10.9Z" fill="white" />
+        </svg>
+      );
+    case "openai":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className="shrink-0">
+          <rect width="24" height="24" rx="6" fill="#10A37F" />
+          <circle cx="12" cy="12" r="5" stroke="white" strokeWidth="2" />
+          <circle cx="12" cy="12" r="1.8" fill="white" />
+        </svg>
+      );
+    case "deepseek":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className="shrink-0">
+          <rect width="24" height="24" rx="6" fill="#4D6BFE" />
+          <path d="M6.5 13.5C8.5 9.5 14 7.5 17.5 10.5C16.2 14.5 11.5 16.5 6.5 13.5Z" fill="white" />
+        </svg>
+      );
+    case "groq":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className="shrink-0">
+          <rect width="24" height="24" rx="6" fill="#F55036" />
+          <path d="M13 5L7 13H12L11 19L17 11H12L13 5Z" fill="white" />
+        </svg>
+      );
+    case "nvidia":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className="shrink-0">
+          <rect width="24" height="24" rx="6" fill="#76B900" />
+          <path d="M7 16V8H9.5L14.5 13.5V8H17V16H14.5L9.5 10.5V16H7Z" fill="white" />
+        </svg>
+      );
+    default:
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className="shrink-0">
+          <rect width="24" height="24" rx="6" fill="#475569" />
+          <path d="M9 8L5 12L9 16M15 8L19 12L15 16" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+  }
+}
 
 interface Device {
   id: number;
@@ -472,21 +548,9 @@ export default function AiAssistantPage() {
   ];
 
   const customFields = (
-    <div className="space-y-4">
+    <div className="space-y-4 pt-1">
       <div>
-        <label className={label}>Preset provider</label>
-        <Select
-          className="w-full"
-          placeholder="Pilih preset (opsional)"
-          options={presets.map((p) => ({ value: p.name, label: p.name }))}
-          onChange={(name) => {
-            const preset = presets.find((p) => p.name === name);
-            if (preset) applyCustomPreset(preset);
-          }}
-        />
-      </div>
-      <div>
-        <label className={label}>Base URL</label>
+        <label className={label}>Base URL (OpenRouter / OpenAI Compatible)</label>
         <Input
           value={customBaseUrl}
           onChange={(e) => setCustomBaseUrl(e.target.value)}
@@ -494,7 +558,7 @@ export default function AiAssistantPage() {
         />
       </div>
       <div>
-        <label className={label}>Nama model</label>
+        <label className={label}>Nama Model</label>
         <Input
           value={customModelName}
           onChange={(e) => setCustomModelName(e.target.value)}
@@ -503,6 +567,17 @@ export default function AiAssistantPage() {
       </div>
     </div>
   );
+
+  const builtInProviders = [
+    { key: "gemini", label: "Gemini", match: "gemini" },
+    { key: "anthropic", label: "Claude", match: "claude" },
+    { key: "openai", label: "OpenAI", match: "gpt" },
+    { key: "deepseek", label: "DeepSeek", match: "deepseek" },
+    { key: "groq", label: "Groq", match: "groq" },
+    { key: "nvidia", label: "NVIDIA", match: "nvidia" },
+  ];
+
+  const activeBuiltInKey = getProviderKey(model?.provider || selectedModel);
 
   if (loading)
     return (
@@ -587,41 +662,86 @@ export default function AiAssistantPage() {
                   </Button>
                 </div>
                 <div className="mt-4 space-y-4">
-                  <div>
-                    <label className={label}>Jenis koneksi</label>
-                    <Select
-                      className="w-full"
-                      value={useCustomRouter ? "custom" : "standard"}
-                      onChange={(v) => setUseCustomRouter(v === "custom")}
-                      options={[
-                        { value: "standard", label: "Provider bawaan" },
-                        { value: "custom", label: "Custom OpenAI API" },
-                      ]}
-                    />
-                  </div>
-                  {useCustomRouter ? (
-                    customFields
-                  ) : (
-                    <div>
-                      <label className={label}>Model</label>
-                      <Select
-                        showSearch
-                        optionFilterProp="label"
-                        className="w-full"
-                        value={selectedModel}
-                        onChange={setSelectedModel}
-                        options={models.map((m) => ({
-                          value: m.id,
-                          label: `${m.name} · ${m.provider}`,
-                        }))}
-                      />
-                      {model && (
-                        <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                          {model.description} · Konteks: {model.contextWindow}
-                        </p>
-                      )}
-                    </div>
-                  )}
+                  <Tabs
+                    activeKey={useCustomRouter ? "custom" : "standard"}
+                    onChange={(k) => {
+                      setUseCustomRouter(k === "custom");
+                      setConnectionResult(null);
+                    }}
+                    items={[
+                      {
+                        key: "standard",
+                        label: "Provider Bawaan",
+                        children: (
+                          <div className="space-y-4 pt-1">
+                            <div>
+                              <label className={label}>Pilih Provider</label>
+                              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                {builtInProviders.map((prov) => {
+                                  const isActive = activeBuiltInKey === prov.key;
+                                  return (
+                                    <button
+                                      key={prov.key}
+                                      type="button"
+                                      onClick={() => {
+                                        const found = models.find(
+                                          (m) =>
+                                            m.provider?.toLowerCase().includes(prov.key) ||
+                                            m.id?.toLowerCase().includes(prov.match) ||
+                                            m.name?.toLowerCase().includes(prov.match)
+                                        );
+                                        if (found) setSelectedModel(found.id);
+                                      }}
+                                      className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                                        isActive
+                                          ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+                                          : "border-slate-200 dark:border-slate-700 hover:border-emerald-300 bg-white dark:bg-slate-800/60 text-slate-700 dark:text-slate-200"
+                                      }`}
+                                    >
+                                      <ProviderLogo name={prov.key} size={18} />
+                                      <span className="truncate">{prov.label}</span>
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+
+                            <div>
+                              <label className={label}>Model</label>
+                              <Select
+                                showSearch
+                                optionFilterProp="searchLabel"
+                                className="w-full"
+                                value={selectedModel}
+                                onChange={setSelectedModel}
+                                options={models.map((m) => ({
+                                  value: m.id,
+                                  searchLabel: `${m.name} ${m.provider}`,
+                                  label: (
+                                    <span className="flex items-center gap-2">
+                                      <ProviderLogo name={m.provider || m.id} size={16} />
+                                      <span>{m.name}</span>
+                                      <span className="text-xs text-slate-400">· {m.provider}</span>
+                                    </span>
+                                  ),
+                                }))}
+                              />
+                              {model && (
+                                <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                                  {model.description} · Konteks: {model.contextWindow}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        ),
+                      },
+                      {
+                        key: "custom",
+                        label: "Custom API (OpenRouter / OpenAI)",
+                        children: customFields,
+                      },
+                    ]}
+                  />
                   <div>
                     <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                       <label className="text-sm font-medium">API Key</label>
